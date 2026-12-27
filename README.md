@@ -100,7 +100,7 @@ a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) says what is wanted and how t
 font from this, tell us in an issue.
 
 [ROADMAP.md](ROADMAP.md) says where the project is meant to grow: pinyin first, then Japanese kana, and a small
-start on kanji.
+start on kanji and Chinese characters.
 
 ## Licence
 

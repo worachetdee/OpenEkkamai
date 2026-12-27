@@ -25,16 +25,22 @@ Hiragana and katakana, with their small forms, voiced forms and Japanese punctua
   the two open fonts are a later question.
 - **State:** not started.
 
-## 3. Kanji: far, and small first
+## 3. Han characters, for Japanese kanji and for Chinese: far, and small first
 
-Kanji are a different kind of work. There are no shaping rules to write; there are thousands of drawings,
-built from parts that repeat. A complete kanji font is not planned here.
+Kanji and Chinese characters are a different kind of work. There are no shaping rules to write; there are
+thousands of drawings, built from parts that repeat. A complete font for Japanese or for Chinese is not
+planned here.
 
-- **What is planned:** an arrangement to start from (the 80 kanji of the first school year, then the 1,026
-  taught in primary school), and a written way to build kanji from shared parts, so a maker can begin with
-  a small set and grow it.
-- **What is not promised:** coverage of the 2,136 kanji in general use, or any set a Japanese text font
-  needs.
+- **What the two share:** most of the characters, on the same code points. Many are drawn a little
+  differently in Japan, mainland China, Taiwan and Hong Kong, so the template has to say which region's form
+  a slot holds, and how a font offers more than one.
+- **What is planned:** a written way to build characters from shared parts, and an arrangement to start
+  small and grow:
+  - Japanese: the 80 kanji of the first school year, then the 1,026 taught in primary school.
+  - Chinese: a first few hundred of the most used characters, then towards the 3,500 of level one of
+    China's Table of General Standard Chinese Characters. Simplified first; Traditional after it.
+- **What is not promised:** the 2,136 kanji in general use in Japan, the 8,105 characters of China's
+  general standard table, or any set a Japanese or Chinese text font needs.
 - **State:** not started.
 
 ## Also open
