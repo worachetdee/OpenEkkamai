@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use OpenEkkamai in a font, a paper or a course, please credit it."
+title: "OpenEkkamai: an open template for drawing a Thai + Latin typeface"
+type: software
+authors:
+  - family-names: Deeyai
+    given-names: Worachet
+repository-code: "https://github.com/worachetdee/OpenEkkamai"
+url: "https://worachetdee.github.io/OpenEkkamai/"
+version: "1.000"
+date-released: "2026-12-27"
+license: OFL-1.1

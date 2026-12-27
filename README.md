@@ -111,6 +111,20 @@ font from this, tell us in an issue.
 
 Ekkamai Vibe is a trademark of Worachet Deeyai.
 
+## Credit
+
+What the licences already ask of you:
+
+- A font made from the two fonts keeps their copyright line and the OFL with it, so every copy says where it
+  came from.
+- A copy of the template, the feature code or the tools keeps its `LICENSE.txt`, with its copyright line.
+- A text or table you reuse names its source, as CC BY 4.0 asks.
+
+Beyond that it is a request, not a condition: if you make a font with OpenEkkamai, say so where you describe
+your font. A line like this is enough:
+
+    Built on OpenEkkamai by Worachet Deeyai: https://github.com/worachetdee/OpenEkkamai
+
 ## Ekkamai Vibe 1.001
 
 This repository was first published in April 2026 as `ekkamai-vibe`, with Ekkamai Vibe 1.001: five weights
