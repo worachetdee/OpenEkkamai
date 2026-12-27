@@ -1,0 +1,4 @@
+# For the continuous checks only (.github/workflows/qa.yml): FontBakery with the Google Fonts profile.
+# The tools and a build do not need it.
+-r requirements.txt
+fontbakery[googlefonts]==1.1.0

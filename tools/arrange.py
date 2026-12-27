@@ -56,6 +56,7 @@ HELPERS = [
     ('.short', 'The letter with its tail cut short. Swapped in when an upper mark follows, so the mark has room'),
     ('.am', 'The ring of sara am, set where it sits beside the following aa. Sara am is taken apart into this ring and aa, so a tone mark can stand on the ring'),
     ('.narrow', 'The mark set further left. Swapped in after a letter with a tall stroke, so the mark clears the stroke'),
+    ('.back', 'The mark set back from the letter that follows. Swapped in before a tall leading vowel, so the mark clears it'),
     ('.low', 'The lower vowel set lower. Swapped in under a letter whose own stroke goes below the line'),
 ]
 

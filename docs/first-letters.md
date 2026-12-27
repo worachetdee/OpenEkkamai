@@ -17,7 +17,7 @@ copyright line.
 ## 2. Open it in a font editor
 
 A UFO is a folder that font editors open as one font: FontForge, Glyphs, RoboFont and FontLab all read it.
-You will find 307 glyphs, each empty, each already named and in its place.
+You will find 317 glyphs, each empty, each already named and in its place.
 
 ## 3. Draw five glyphs
 
@@ -65,5 +65,5 @@ This picture was made by these steps, with the five drawings taken from `sources
 ## 6. Go on
 
 - Unsure how a letter or a mark is made? Open the same glyph in `sources/`, loopless or looped.
-- [Thai shaping](thai-shaping.md) shows all five rules on real words.
+- [Thai shaping](thai-shaping.md) shows all six rules on real words.
 - When two builds of your font should set text the same, `tools/compare.py` checks it.

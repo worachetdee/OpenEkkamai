@@ -3,12 +3,20 @@
     python3 tools/demo_data.py            # fonts/*.ttf + structure/glyphs.csv  ->  demo/data.js
 
 The demo (index.html) shows text in the fonts themselves, but two things a browser cannot show from a font:
-the glyphs that are never typed (the helpers), and what a word looks like with a shaping rule switched off.
-So the outlines are written out here, and each example is shaped by HarfBuzz twice: with the rule and without.
+the glyphs that are never typed (the helpers), and what a word looks like with one step of shaping switched off.
+So the outlines are written out here, and each example is shaped by HarfBuzz twice: with that step and without.
+
+Shaping has two steps, and the examples keep them apart. Substitution: the six rules of features/thai.fea
+(the ccmp feature) swap one form of a glyph for another. Positioning: the mark and mkmk features, written by
+the build from the anchors, say where each mark then sits.
+
+Nothing here counts on a number of glyphs or on which of them are drawn: both come from structure/glyphs.csv
+and from the fonts as they are when this runs. Run it again after any change to a font.
 """
 import csv
 import json
 import os
+import sys
 
 import uharfbuzz as hb
 from fontTools.pens.boundsPen import BoundsPen
@@ -17,15 +25,36 @@ from fontTools.ttLib import TTFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STYLES = [('loopless', 'OpenEkkamai Regular', 'OpenEkkamai-Regular.ttf'), ('looped', 'OpenEkkamai Looped Regular', 'OpenEkkamaiLooped-Regular.ttf')]
-# (id, title, what it does, the word, the feature that is switched off for the left-hand picture)
+# (id, title, what it does, the word, the feature that is switched off for the left-hand picture, the kind of step,
+#  the words under the left-hand picture)
+# 'swap' is substitution: one of the six ccmp rules of features/thai.fea puts another form of a glyph in.
+# 'place' is positioning: no glyph changes, an anchor says where a mark sits (mark and mkmk, written by the build).
 RULES = [
-    ('am', 'Sara am is taken apart', 'ำ is one key, but a ring and an า. The ring gets its own form, set to sit beside the า, and a tone mark typed before the ำ goes onto it.', 'น้ำ', 'ccmp'),
-    ('less', 'ญ and ฐ give up their lower part', 'A lower vowel stands where the letter\'s lower part was.', 'ญู', 'ccmp'),
-    ('low', 'A lower vowel goes lower', 'Under ฎ ฏ ฤ ฦ, whose own stroke goes below the line, the vowel takes a second, lower form.', 'ฎุ', 'ccmp'),
-    ('short', 'ฬ makes room', 'Its tail is cut short when an upper mark follows.', 'ฬี', 'ccmp'),
-    ('narrow', 'Marks step aside for a tall stroke', 'After ป ฝ ฟ every upper mark takes a form set further left.', 'ปั้น', 'ccmp'),
-    ('stack', 'Then the marks are placed', 'A tone mark over a bare consonant sits low. Over an upper vowel it is lifted onto the vowel\'s tone anchor.', 'กี่', 'mkmk'),
+    ('am', 'Sara am is taken apart', 'ำ is one key, but a ring and an า. The ring gets its own form, set to sit beside the า, and a tone mark typed before the ำ goes onto it.', 'น้ำ', 'ccmp', 'swap', 'Rule off'),
+    ('less', 'ญ and ฐ give up their lower part', 'A lower vowel stands where the letter\'s lower part was.', 'ญู', 'ccmp', 'swap', 'Rule off'),
+    ('low', 'A lower vowel goes lower', 'Under ฎ ฏ ฤ ฦ, whose own stroke goes below the line, the vowel takes a second, lower form.', 'ฎุ', 'ccmp', 'swap', 'Rule off'),
+    ('short', 'ฬ makes room', 'Its tail is cut short when an upper mark follows.', 'ฬี', 'ccmp', 'swap', 'Rule off'),
+    ('narrow', 'Marks step aside for a tall stroke', 'After ป ฝ ฟ every upper mark takes a form set further left.', 'ปั้น', 'ccmp', 'swap', 'Rule off'),
+    ('back', 'A wide mark steps back', 'ใ ไ โ are written before the next letter and are taller than it. A wide mark that would run into one takes a form set back from it.', 'ได้ใจ', 'ccmp', 'swap', 'Rule off'),
+    ('stack', 'Then the marks are placed', 'Positioning, not a swap: no glyph changes. A tone mark sits low over a bare consonant. Over an upper vowel, the vowel\'s tone anchor lifts it.', 'กี่', 'mkmk', 'place', 'Tone anchor off'),
 ]
+# The groups of structure/glyphs.csv whose characters build a Thai syllable, for measuring how far text can reach
+BASES, BELOW, ABOVE, TONES = 'thai-consonants', 'thai-marks-below', 'thai-marks-above', 'thai-tone-marks'
+SARA_AM = 'saraAm-thai'
+
+
+def syllables(rows):
+    """Every consonant with every lower vowel, upper mark and tone mark it can carry, and with sara am."""
+    def chars(group):
+        return [r['character'] for r in rows if r['group'] == group and r['character']]
+    am = [r['character'] for r in rows if r['name'] == SARA_AM and r['character']]
+    for base in chars(BASES):
+        for below in [''] + chars(BELOW):
+            for tone in [''] + chars(TONES):
+                for above in [''] + chars(ABOVE):
+                    yield base + below + above + tone
+                for a in am:
+                    yield base + below + tone + a
 
 
 def main():
@@ -41,11 +70,18 @@ def main():
     groups = [[g, text, count.get(g, 0)] for g, text in arrange.GROUPS]
     data = dict(groups=groups,
                 glyphs=[dict(n=r['name'], p=r['production_name'], u=r['unicode'], c=r['character'], g=r['group'], k=r['kind'], t=r['note']) for r in rows],
-                styles={}, rules=[dict(id=i, title=t, text=x, word=w, off=f, runs={}) for i, t, x, w, f in RULES])
+                styles={}, rules=[dict(id=i, title=t, text=x, word=w, off=f, kind=k, label=b, runs={}) for i, t, x, w, f, k, b in RULES])
+    reach = {}
     for key, label, file in STYLES:
         path = os.path.join(ROOT, 'fonts', file)
         font = TTFont(path)
         gs = font.getGlyphSet()
+        # the font and the arrangement must name the same glyphs: say which differ, rather than fail further down
+        in_font, in_csv = set(font.getGlyphOrder()), set(nice)
+        if in_font != in_csv:
+            sys.exit('%s and structure/glyphs.csv do not hold the same glyphs.\n  only in the font: %s\n  only in glyphs.csv: %s\n'
+                     'Bring the two together, then run this again.'
+                     % (file, ' '.join(sorted(in_font - in_csv)) or 'none', ' '.join(sorted(in_csv - in_font)) or 'none'))
         anchors = {}
         gp = font['GPOS'].table
         for lk in gp.LookupList.Lookup:
@@ -94,6 +130,22 @@ def main():
             return dict(g=out, w=x)
         for rule in data['rules']:
             rule['runs'][key] = dict(off=run(rule['word'], rule['off']), on=run(rule['word']))
+
+        # How far below and above the baseline the ink of this font can reach: every glyph as drawn, and every
+        # Thai syllable as shaped (a mark is moved by its anchor, so the drawings alone do not tell).
+        # The demo's tester takes its line height from this, so two lines of text never touch.
+        low = min([g['b'][1] for g in glyphs.values() if 'b' in g] + [0])
+        high = max([g['b'][3] for g in glyphs.values() if 'b' in g] + [0])
+        lowest = highest = ''
+        for text in syllables(rows):
+            for name, _, y in run(text)['g']:
+                b = glyphs[name].get('b')
+                if b and y + b[1] < low:
+                    low, lowest = y + b[1], text
+                if b and y + b[3] > high:
+                    high, highest = y + b[3], text
+        data['styles'][key]['reach'] = [low, high]
+        reach[key] = (low, lowest, high, highest)
     out = os.path.join(ROOT, 'demo', 'data.js')
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, 'w', encoding='utf-8') as fh:
@@ -104,6 +156,9 @@ def main():
         for key, _, _ in STYLES:
             a, b = rule['runs'][key]['off'], rule['runs'][key]['on']
             print('  %-7s %-8s %s  off: %s | on: %s%s' % (rule['id'], key, rule['word'], ' '.join(g[0] for g in a['g']), ' '.join(g[0] for g in b['g']), '   (SAME: the picture would show nothing)' if a == b else ''))
+    for key, _, _ in STYLES:
+        low, lowest, high, highest = reach[key]
+        print('  reach   %-8s lowest %d %s  highest %d %s' % (key, low, lowest or '(a glyph as drawn)', high, highest or '(a glyph as drawn)'))
 
 
 if __name__ == '__main__':

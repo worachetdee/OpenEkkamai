@@ -1,13 +1,14 @@
 # Thai shaping for a font arranged as structure/glyphs.csv.
 #
 # Everything here is one feature, ccmp ("glyph composition and decomposition"), which every shaping engine applies
-# to Thai without being asked. It does five things, all by swapping one form of a glyph for another:
+# to Thai without being asked. It does six things, all by swapping one form of a glyph for another:
 #
 #   1. takes sara am apart into its ring and aa, and puts a tone mark typed before it onto the ring;
 #   2. removes the lower part of yo ying and tho than when a lower vowel follows;
 #   3. sets a lower vowel lower under a letter whose own stroke goes below the line;
 #   4. cuts the tail of lo chula short when an upper mark follows;
-#   5. sets an upper mark further left after a letter with a tall stroke.
+#   5. sets an upper mark further left after a letter with a tall stroke;
+#   6. sets a wide upper mark back from a tall leading vowel that follows.
 #
 # Where the marks then sit is not decided here: the mark and mkmk features do that from the anchors in the glyphs
 # (top, bottom and tone), and the build writes those two features by itself.
@@ -24,11 +25,15 @@ languagesystem thai dflt;
 @narrow       = [maiEk-thai.narrow maiTho-thai.narrow maiTri-thai.narrow maiChattawa-thai.narrow thanthakhat-thai.narrow
                  maiHanakat-thai.narrow saraI-thai.narrow saraIi-thai.narrow saraUe-thai.narrow saraUee-thai.narrow maitaikhu-thai.narrow
                  nikhahit-thai.narrow];
+@reaching     = [maiHanakat-thai maitaikhu-thai maiTho-thai maiTri-thai maiChattawa-thai thanthakhat-thai nikhahit-thai];   # they reach past the letter they sit on
+@reaching_back = [maiHanakat-thai.back maitaikhu-thai.back maiTho-thai.back maiTri-thai.back maiChattawa-thai.back thanthakhat-thai.back
+                 nikhahit-thai.back];
 @below        = [saraU-thai saraUu-thai phinthu-thai];
 @below_low    = [saraU-thai.low saraUu-thai.low phinthu-thai.low];
 @tall         = [poPla-thai foFa-thai foFan-thai];                    # their right-hand stroke rises above the body
 @descending   = [doChada-thai toPatak-thai ru-thai lu-thai];          # their own stroke goes below the line
 @lower_part   = [yoYing-thai thoThan-thai];                           # their lower part gives way to a lower vowel
+@lead_tall    = [saraO-thai saraAiMaimuan-thai saraAiMaimalai-thai];  # written before the next letter, and taller than it
 
 # ---- the single swaps, used by the rules below
 
@@ -64,6 +69,10 @@ lookup short_tail {
 lookup further_left {
     sub @above by @above_narrow;
 } further_left;
+
+lookup step_back {
+    sub @reaching by @reaching_back;
+} step_back;
 
 feature ccmp {
 
@@ -108,5 +117,12 @@ feature ccmp {
         sub @tall @below @above' lookup further_left;
         sub @tall @below @narrow @above' lookup further_left;
     } after_tall;
+
+    # 6. A wide upper mark before a tall leading vowel: the vowel of the next syllable stands where the mark
+    #    ends. (Also when the mark carries a tone mark. A mark already set further left by rule 5 stays.)
+    lookup before_lead {
+        sub @reaching' lookup step_back @lead_tall;
+        sub @reaching' lookup step_back @above @lead_tall;
+    } before_lead;
 
 } ccmp;

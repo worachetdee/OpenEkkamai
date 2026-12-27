@@ -163,13 +163,13 @@
   <section id="rules">
     <p class="eyebrow">Shaping</p>
     <h2>What the font does before you see it</h2>
-    <p class="lead">A Thai font does not show exactly what is typed. Each card draws one word twice: with the rule switched off, and as the font sets it. The glyphs the rule changed are in gold.</p>
+    <p class="lead">A Thai font does not show exactly what is typed. It works in two steps. Substitution: six rules (the ccmp feature) each swap one form of a glyph for another. Positioning: anchors in the glyphs say where each mark then sits (the mark and mkmk features). Each card draws one word twice: without the step, and as the font sets it. What the step changed is in gold.</p>
     <div id="rule-list" class="rules"></div>
   </section>
 
   <section id="glyphs">
     <p class="eyebrow">The arrangement</p>
-    <h2>307 glyphs in 18 groups</h2>
+    <h2 id="count">The glyphs in their groups</h2>
     <p class="lead">Both fonts hold the same glyphs, in the same order, under the same names. Pick one to see it large, with the other style drawn over it.</p>
     <nav id="chips" class="chips" aria-label="Groups"></nav>
     <div class="browser">
@@ -192,32 +192,53 @@
 (function () {
   var D = window.OPEN_EKKAMAI, root = document.documentElement;
   var M = D.metrics, TOP = M.ascent + 30, BOTTOM = -M.descent + 30;
-  var state = { style: 'loopless', glyph: 'koKai-thai' };
-  var byName = {};
+  var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+  var byName = Object.create(null);                         // only the glyphs: no name is found by accident
   D.glyphs.forEach(function (g) { byName[g.n] = g; });
+  var state = { style: 'loopless', glyph: byName['koKai-thai'] ? 'koKai-thai' : D.glyphs[0].n };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var other = function () { return state.style === 'loopless' ? 'looped' : 'loopless'; };
   var label = function (s) { return s === 'loopless' ? 'Loopless' : 'Looped'; };
 
+  // ---- the room a shaped word takes: the ink of every glyph at the place shaping put it, added to a box
+  //      [left, bottom, right, top] in font units. A mark is moved by its anchor, so the font's line is no guide.
+  function inkBox(run, glyphs, box) {
+    run.g.forEach(function (g) {
+      var b = glyphs[g[0]].b;
+      if (!b) return;                                       // nothing drawn in this glyph
+      box[0] = Math.min(box[0], g[1] + b[0]); box[1] = Math.min(box[1], g[2] + b[1]);
+      box[2] = Math.max(box[2], g[1] + b[2]); box[3] = Math.max(box[3], g[2] + b[3]);
+    });
+    return box;
+  }
+  // One height for all the examples, measured over both styles: the lowest and the highest ink of any of them.
+  // So nothing is cut, and the baseline and the scale stay the same from card to card and from style to style.
+  var EDGE = 40, SIDE = 120, tall = [0, 0, 0, 0];
+  D.rules.forEach(function (r) {
+    Object.keys(r.runs).forEach(function (s) { inkBox(r.runs[s].off, D.styles[s].glyphs, tall); inkBox(r.runs[s].on, D.styles[s].glyphs, tall); });
+  });
+
   // ---- a shaped word as a drawing; the glyphs at the listed places are drawn in gold
-  function runSvg(run, gold, x0, width) {
+  function runSvg(run, gold, box) {
     var glyphs = D.styles[state.style].glyphs;
     var parts = run.g.map(function (g, i) {
       return '<path class="' + (gold.indexOf(i) >= 0 ? 'swap' : 'ink') + '" transform="translate(' + g[1] + ' ' + (-g[2]) + ') scale(1 -1)" d="' + glyphs[g[0]].d + '"/>';
     });
-    return '<svg viewBox="' + x0 + ' ' + (-TOP) + ' ' + width + ' ' + (TOP + BOTTOM) + '" role="img">' + parts.join('') + '</svg>';
+    return '<svg viewBox="' + (box[0] - SIDE) + ' ' + (-tall[3] - EDGE) + ' ' + (box[2] - box[0] + 2 * SIDE) + ' ' + (tall[3] - tall[1] + 2 * EDGE) + '" role="img">' + parts.join('') + '</svg>';
   }
 
   function drawRules() {
+    var glyphs = D.styles[state.style].glyphs;
     document.getElementById('rule-list').innerHTML = D.rules.map(function (r) {
       var off = r.runs[state.style].off, on = r.runs[state.style].on;
       var changed = [];
       on.g.forEach(function (g, i) { var o = off.g[i]; if (!o || o[0] !== g[0] || o[1] !== g[1] || o[2] !== g[2]) changed.push(i); });
-      var width = Math.max(off.w, on.w) + 240;
+      // as wide as the word, or as its ink where that reaches past the word's own width; the same for both pictures
+      var box = inkBox(on, glyphs, inkBox(off, glyphs, [0, 0, Math.max(off.w, on.w), 0]));
       var names = on.g.map(function (g, i) { return changed.indexOf(i) >= 0 ? '<b>' + esc(g[0]) + '</b>' : esc(g[0]); }).join(' · ');
       return '<article class="rule"><h3>' + esc(r.title) + '</h3><p>' + esc(r.text) + '</p>' +
-        '<div class="shots"><div class="shot">' + runSvg(off, [], -120, width) + '<span>Rule off</span></div>' +
-        '<div class="shot">' + runSvg(on, changed, -120, width) + '<span>As the font sets it</span></div></div>' +
+        '<div class="shots"><div class="shot">' + runSvg(off, [], box) + '<span>' + esc(r.label || 'Rule off') + '</span></div>' +
+        '<div class="shot">' + runSvg(on, changed, box) + '<span>As the font sets it</span></div></div>' +
         '<div class="names">' + names + '</div></article>';
     }).join('');
   }
@@ -231,6 +252,7 @@
   }
 
   function drawGroups() {
+    document.getElementById('count').textContent = D.glyphs.length + ' glyphs in ' + D.groups.length + ' groups';
     document.getElementById('chips').innerHTML = D.groups.map(function (g) {
       return '<a href="#group-' + g[0] + '">' + esc(g[0]) + '<i>' + g[2] + '</i></a>';
     }).join('');
@@ -273,9 +295,28 @@
       (g.t ? '<p class="note">' + esc(g.t) + '</p>' : '');
   }
 
+  // ---- the tester. Its lines stand far enough apart for the lowest and the highest ink this style can set
+  //      (measured by tools/demo_data.py over every Thai syllable), so a lower vowel never meets the marks of the
+  //      line below. The line height is a share of the size, so it holds at every size of the slider.
+  var size = document.getElementById('size'), sizeOut = document.getElementById('size-out'), tester = document.getElementById('tester');
+  function lineHeight(s) {
+    var reach = D.styles[s].reach;
+    return reach ? Math.max(1.6, Math.ceil(((reach[1] - reach[0]) / M.upm + 0.08) * 100) / 100) : 1.6;
+  }
+  // The slider and the number show the size the text really has. The style sheet sets a smaller size on a
+  // narrow screen, so the size is read from the text, not taken for granted.
+  function showSize() {
+    var px = Math.round(parseFloat(getComputedStyle(tester).fontSize));
+    size.value = px;
+    sizeOut.textContent = px + ' px';
+  }
+  size.addEventListener('input', function () { tester.style.fontSize = size.value + 'px'; showSize(); });
+  window.addEventListener('resize', showSize);
+
   function setStyle(s) {
     state.style = s;
     root.setAttribute('data-style', s);
+    tester.style.lineHeight = lineHeight(s);
     Array.prototype.forEach.call(document.querySelectorAll('.switch button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-style') === s)); });
     drawRules(); drawGroups(); drawDetail();
     try { localStorage.setItem('openekkamai-style', s); } catch (e) {}
@@ -294,15 +335,21 @@
     state.glyph = b.getAttribute('data-glyph');
     drawDetail();
   });
-  var size = document.getElementById('size'), tester = document.getElementById('tester');
-  size.addEventListener('input', function () { tester.style.fontSize = size.value + 'px'; document.getElementById('size-out').textContent = size.value + ' px'; });
 
+  // ---- what the address asks for: ?style=looped&glyph=koKai-thai
+  //      A value that is missing, empty, unknown or not readable is passed over, and the usual view is shown.
+  function asked(key) {
+    var found = new RegExp('[?&]' + key + '=([^&#]*)').exec(location.search);
+    if (!found) return null;
+    try { return decodeURIComponent(found[1].replace(/\+/g, ' ')); } catch (e) { return null; }   // "%E0%" is not text
+  }
   var saved = null;
   try { saved = localStorage.getItem('openekkamai-style'); } catch (e) {}
-  var asked = /[?&]style=(loopless|looped)/.exec(location.search);
-  var pick = /[?&]glyph=([^&]+)/.exec(location.search);
-  if (pick && byName[decodeURIComponent(pick[1])]) state.glyph = decodeURIComponent(pick[1]);
-  setStyle(asked ? asked[1] : (saved === 'looped' ? 'looped' : 'loopless'));
+  var style = asked('style'), glyph = asked('glyph');
+  if (glyph !== null && byName[glyph]) state.glyph = glyph;
+  if (style === null || !has(D.styles, style)) style = (saved !== null && has(D.styles, saved)) ? saved : state.style;
+  setStyle(style);
+  showSize();
 })();
 </script>
 </body>

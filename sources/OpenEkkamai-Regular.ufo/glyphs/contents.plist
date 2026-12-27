@@ -54,6 +54,8 @@
     <string>I_dieresis.glif</string>
     <key>Igrave</key>
     <string>I_grave.glif</string>
+    <key>Imacron</key>
+    <string>I_macron.glif</string>
     <key>J</key>
     <string>J_.glif</string>
     <key>K</key>
@@ -274,6 +276,8 @@
     <string>idieresis.glif</string>
     <key>igrave</key>
     <string>igrave.glif</string>
+    <key>imacron</key>
+    <string>imacron.glif</string>
     <key>infinity</key>
     <string>infinity.glif</string>
     <key>j</key>
@@ -316,6 +320,8 @@
     <string>macron.glif</string>
     <key>maiChattawa-thai</key>
     <string>maiC_hattawa-thai.glif</string>
+    <key>maiChattawa-thai.back</key>
+    <string>maiC_hattawa-thai.back.glif</string>
     <key>maiChattawa-thai.narrow</key>
     <string>maiC_hattawa-thai.narrow.glif</string>
     <key>maiEk-thai</key>
@@ -324,18 +330,26 @@
     <string>maiE_k-thai.narrow.glif</string>
     <key>maiHanakat-thai</key>
     <string>maiH_anakat-thai.glif</string>
+    <key>maiHanakat-thai.back</key>
+    <string>maiH_anakat-thai.back.glif</string>
     <key>maiHanakat-thai.narrow</key>
     <string>maiH_anakat-thai.narrow.glif</string>
     <key>maiTho-thai</key>
     <string>maiT_ho-thai.glif</string>
+    <key>maiTho-thai.back</key>
+    <string>maiT_ho-thai.back.glif</string>
     <key>maiTho-thai.narrow</key>
     <string>maiT_ho-thai.narrow.glif</string>
     <key>maiTri-thai</key>
     <string>maiT_ri-thai.glif</string>
+    <key>maiTri-thai.back</key>
+    <string>maiT_ri-thai.back.glif</string>
     <key>maiTri-thai.narrow</key>
     <string>maiT_ri-thai.narrow.glif</string>
     <key>maitaikhu-thai</key>
     <string>maitaikhu-thai.glif</string>
+    <key>maitaikhu-thai.back</key>
+    <string>maitaikhu-thai.back.glif</string>
     <key>maitaikhu-thai.narrow</key>
     <string>maitaikhu-thai.narrow.glif</string>
     <key>maiyamok-thai</key>
@@ -356,6 +370,8 @@
     <string>nikhahit-thai.glif</string>
     <key>nikhahit-thai.am</key>
     <string>nikhahit-thai.am.glif</string>
+    <key>nikhahit-thai.back</key>
+    <string>nikhahit-thai.back.glif</string>
     <key>nikhahit-thai.narrow</key>
     <string>nikhahit-thai.narrow.glif</string>
     <key>nine</key>
@@ -528,6 +544,8 @@
     <string>t.glif</string>
     <key>thanthakhat-thai</key>
     <string>thanthakhat-thai.glif</string>
+    <key>thanthakhat-thai.back</key>
+    <string>thanthakhat-thai.back.glif</string>
     <key>thanthakhat-thai.narrow</key>
     <string>thanthakhat-thai.narrow.glif</string>
     <key>thoNangmontho-thai</key>
@@ -556,6 +574,8 @@
     <string>toP_atak-thai.glif</string>
     <key>toTao-thai</key>
     <string>toT_ao-thai.glif</string>
+    <key>trademark</key>
+    <string>trademark.glif</string>
     <key>two</key>
     <string>two.glif</string>
     <key>two-thai</key>

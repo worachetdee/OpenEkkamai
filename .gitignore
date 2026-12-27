@@ -7,3 +7,5 @@ master_ufo/
 instance_ufo/
 variable_ttf/
 fontbakery-report.*
+qa-report.json
+build/

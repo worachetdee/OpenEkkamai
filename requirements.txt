@@ -1,4 +1,16 @@
-fonttools
-ufoLib2
-ufo2ft
-uharfbuzz
+# What the tools need, pinned to the versions this release was built and checked with (Python 3.14).
+# docs/building.md says how to use them.
+fonttools==4.62.1
+ufoLib2==0.18.1
+ufo2ft==3.7.1
+uharfbuzz==0.53.6
+brotli==1.2.0               # WOFF2: tools/qa.py --zip opens the web fonts with it
+
+# What those bring with them, pinned as well so that a build gives the same bytes everywhere.
+attrs==26.1.0
+booleanOperations==0.10.0
+cffsubr==0.4.0
+fontMath==0.10.0
+pyclipper==1.4.0
+lxml==6.0.2                 # when it is there, fontTools writes the UFO files with it
+unicodedata2==17.0.1        # when it is there, fontTools reads each character's script from it (kerning is built by script)

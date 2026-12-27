@@ -6,8 +6,8 @@ steps clearer or the structure more complete is welcome.
 ## What is wanted
 
 - **Gaps in the arrangement.** A glyph a Thai + Latin text font needs and `structure/glyphs.csv` does not
-  have. Known: Ī and ī have no slot.
-- **Shaping cases the five rules miss.** A word that a font built from the template sets wrongly. Give the
+  have. [ROADMAP.md](ROADMAP.md) names the sets that are planned.
+- **Shaping cases the six rules miss.** A word that a font built from the template sets wrongly. Give the
   word, what you expected and what you got; `tools/show.py` makes the picture.
 - **A guide for your font editor.** How to open the template, find the anchors and export, in FontForge,
   Glyphs, RoboFont or FontLab.
@@ -31,6 +31,10 @@ Before a pull request, run what your change touches:
     python3 tools/build.py sources/OpenEkkamai-Regular.ufo /tmp/regular.ttf         # after a change to a source
     python3 tools/compare.py fonts/OpenEkkamai-Regular.ttf /tmp/regular.ttf         # and it still sets text the same
     python3 tools/demo_data.py                                                      # after a change to a font
+    python3 -m unittest discover -s tests                                           # after a change to a tool
+    python3 tools/qa.py                                                             # the checks every push runs
+
+[Building and checking](docs/building.md) explains each of them.
 
 Say in the pull request what you ran and what it printed.
 

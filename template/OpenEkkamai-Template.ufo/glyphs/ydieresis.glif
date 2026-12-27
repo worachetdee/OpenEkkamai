@@ -2,8 +2,8 @@
 <glyph name="ydieresis" format="2">
   <advance width="600"/>
   <unicode hex="00FF"/>
-  <anchor x="600" y="0" name="top"/>
-  <anchor x="600" y="0" name="bottom"/>
   <outline>
+    <component base="y"/>
+    <component base="dieresis"/>
   </outline>
 </glyph>
