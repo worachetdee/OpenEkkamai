@@ -19,6 +19,9 @@ copyright line.
 A UFO is a folder that font editors open as one font: FontForge, Glyphs, RoboFont and FontLab all read it.
 You will find 317 glyphs, each empty, each already named and in its place.
 
+[Working in a font editor](editors/README.md) has a page for each of the four: how to open the UFO, where the
+anchors are, how to save back, and which files the editor has to leave alone.
+
 ## 3. Draw five glyphs
 
 | Glyph | Character | What it is |

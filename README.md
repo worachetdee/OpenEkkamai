@@ -55,6 +55,7 @@ rule switched off and on, and all 317 glyphs with their names, anchors and the o
 | `features/thai.fea` | Thai shaping as readable feature code: six rules, each with its reason |
 | `docs/thai-shaping.md` | The six rules shown on real words |
 | `docs/first-letters.md` | A first walk: five drawings in the template, built into a font that sets one Thai word |
+| `docs/editors/` | Working in a font editor: FontLab, Glyphs, FontForge and RoboFont, and what each has to leave alone in the source |
 | `docs/design-process.md` | The design process: what to decide before drawing, what was hard, what to check |
 | `docs/building.md` | Building and checking: the pinned environment, the commands, the release archive |
 | `docs/fontbakery.md` | Every FontBakery finding, and what it is |
