@@ -1,6 +1,7 @@
 # Roadmap
 
-OpenEkkamai today is Thai + Latin: 317 glyphs, six shaping rules, an empty template and two open fonts.
+OpenEkkamai today is Thai + Latin: 317 glyphs, six shaping rules, two typing corrections, an empty template
+and two open fonts.
 This is where it is meant to grow, nearest first. Nothing here has a date, and each step says what it needs.
 Help with any of them is welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -11,6 +12,7 @@ Correctness comes before new scripts. The order:
 | Version | What it is for |
 |---|---|
 | 1.001 | Critical corrections and a safe build. [CHANGELOG.md](CHANGELOG.md) |
+| 1.002 | Two typing corrections: เ typed twice shown as แ, นะค่ะ shown as นะคะ |
 | 1.010 | Thai design refinement and the line measures |
 | 1.020 | The Latin Core set and complete kerning |
 | 1.030 | A better start for contributors, and releases made by the build |

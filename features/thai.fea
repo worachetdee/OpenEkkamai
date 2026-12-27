@@ -1,7 +1,7 @@
 # Thai shaping for a font arranged as structure/glyphs.csv.
 #
 # Everything here is one feature, ccmp ("glyph composition and decomposition"), which every shaping engine applies
-# to Thai without being asked. It does six things, all by swapping one form of a glyph for another:
+# to Thai without being asked. It does six things for shaping, all by swapping one form of a glyph for another:
 #
 #   1. takes sara am apart into its ring and aa, and puts a tone mark typed before it onto the ring;
 #   2. removes the lower part of yo ying and tho than when a lower vowel follows;
@@ -9,6 +9,11 @@
 #   4. cuts the tail of lo chula short when an upper mark follows;
 #   5. sets an upper mark further left after a letter with a tall stroke;
 #   6. sets a wide upper mark back from a tall leading vowel that follows.
+#
+# And it corrects two things that are often typed wrongly. Only what is shown changes: the text stays as typed.
+#
+#   7. sara e typed twice is shown as sara ae;
+#   8. na kha written with a mai ek on the kho khwai (no nu, sara a, kho khwai, mai ek, sara a) is shown without it.
 #
 # Where the marks then sit is not decided here: the mark and mkmk features do that from the anchors in the glyphs
 # (top, bottom and tone), and the build writes those two features by itself.
@@ -74,7 +79,16 @@ lookup step_back {
     sub @reaching by @reaching_back;
 } step_back;
 
+lookup without_mai_ek {
+    sub khoKhwai-thai maiEk-thai by khoKhwai-thai;
+} without_mai_ek;
+
 feature ccmp {
+
+    # 7. Sara e typed twice is sara ae. It comes first, so that every rule below meets the sara ae.
+    lookup e_twice {
+        sub saraE-thai saraE-thai by saraAe-thai;
+    } e_twice;
 
     # 1. Sara am. Typed as consonant, tone, sara am; drawn as consonant, ring, tone, aa.
     lookup am_tone {
@@ -124,5 +138,19 @@ feature ccmp {
         sub @reaching' lookup step_back @lead_tall;
         sub @reaching' lookup step_back @above @lead_tall;
     } before_lead;
+
+    # 8. Na kha. After the particle na, the polite word is kha without a tone mark: the mai ek is taken off.
+    #    A word that ends in the same two letters keeps what was typed after it, since there the mai ek is right:
+    #    chana, phachana, phayanchana and the others on cho chang; nae; sathana and thana; patichiwana; thatsana;
+    #    rattana; watthana. A word that ends in a cho chang and is followed by na kha keeps its mai ek too.
+    lookup na_kha {
+        ignore sub choChang-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+        ignore sub saraAe-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+        ignore sub [thoThung-thai thoThan-thai] saraAa-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+        ignore sub saraIi-thai woWaen-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+        ignore sub maiHanakat-thai [soSala-thai toTao-thai] noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+        ignore sub thoPhuthao-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+        sub noNu-thai' saraA-thai' khoKhwai-thai' lookup without_mai_ek maiEk-thai' saraA-thai;
+    } na_kha;
 
 } ccmp;

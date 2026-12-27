@@ -4,7 +4,8 @@ A Thai font does not show exactly what is typed. Between the keys and the line t
 things, in this order:
 
 1. **Substitution.** It swaps one form of a glyph for another, by what stands next to it. This family needs
-   six such rules. They are the `ccmp` feature, written by hand in `features/thai.fea`.
+   six such rules. They are the `ccmp` feature, written by hand in `features/thai.fea`. Two more rules in the
+   same feature correct what is often typed wrongly; they follow the six below.
 2. **Positioning.** It puts the marks in place: each mark goes onto an anchor of the glyph it follows. These are
    the `mark` and `mkmk` features. Nobody writes them by hand: the build writes them from the anchors in the
    source (`structure/README.md`).
@@ -90,6 +91,63 @@ A tone mark on such a mark moves with it (ก ั ้ โ). After ป ฝ ฟ th
 stays as it is. Before เ and แ, which are no taller than a letter, nothing changes. ่ and the upper vowels
 ิ ี ึ ื end within the letter and have no `.back` form.
 
+## Two typing corrections
+
+The same feature holds two rules of another kind. They shape nothing: where a word is often typed wrongly,
+they show what was meant. Only what is shown changes. The text stays as typed, so copying it, searching it and
+checking its spelling still meet what was typed.
+
+### 7. เ typed twice is shown as แ
+
+| Typed | Drawn |
+|---|---|
+| เ เ ม ่ | `saraAe-thai` `moMa-thai` `maiEk-thai` |
+| แ ม ่ | `saraAe-thai` `moMa-thai` `maiEk-thai` |
+
+แ is one key, and two เ look almost like it on a screen, so the two are often typed in its place. No Thai word
+holds two เ in a row, so this rule has no exception. What is drawn is the font's own แ: the same glyph, width
+and kerning as a typed แ. Of three เ in a row the first two become the แ. The rule stands first in the
+feature, so every rule after it meets the แ.
+
+### 8. นะค่ะ is shown as นะคะ
+
+| Typed | Drawn |
+|---|---|
+| น ะ ค ่ ะ | `noNu-thai` `saraA-thai` `khoKhwai-thai` `saraA-thai` |
+| ช น ะ ค ่ ะ | `choChang-thai` `noNu-thai` `saraA-thai` `khoKhwai-thai` `maiEk-thai` `saraA-thai` |
+
+After the particle นะ the polite word is คะ, without a tone mark; ค่ะ ends a plain statement. The rule takes
+the ่ off the ค when น ะ stand before it and ะ after it.
+
+A word that only ends in the letters นะ keeps the ค่ะ after it, because there the ่ is right: ทีมเราชนะค่ะ.
+The mark stays where one of these stands before the นะ:
+
+| Before นะ | The words it is for |
+|---|---|
+| ช | ชนะ ภาชนะ โภชนะ พยัญชนะ |
+| แ | แนะ ชี้แนะ |
+| ถา ฐา | สถานะ ฐานะ |
+| ีว | ปฏิชีวนะ |
+| ัศ ัต | ทัศนะ รัตนะ |
+| ฒ | วัฒนะ |
+
+Two limits follow from this. A word that ends in ช, followed by a mistyped นะค่ะ, keeps the fault (พืชนะค่ะ).
+And a word the list does not hold loses a ่ it should keep: มานะค่ะ said of someone called มานะ cannot be told
+from มานะค่ะ typed for มานะคะ. Nothing else is touched: น่ะค่ะ, นะค่า, นะ ค่ะ with a space, and ค่ะ on its own
+stay as typed.
+
+### To show the text as typed
+
+Put a zero-width non-joiner (U+200C) between the two เ, or between นะ and ค่ะ: the correction is off at that
+place. Both rules are in `ccmp`, the feature every program applies to Thai without being asked, and few
+programs offer a switch for it. This was tried with HarfBuzz and with macOS (CoreText); it was not tried in
+Windows programs.
+
+### To leave them out of your own font
+
+Take the lookups `e_twice`, `na_kha` and `without_mai_ek` out of `features/thai.fea`, and copy the file into
+your source. The six shaping rules do not lean on them.
+
 ## Then the marks are placed
 
 This is the second thing the font does, and it is positioning, not substitution: no glyph is swapped. Only
@@ -117,6 +175,10 @@ None of them holds a ฬ. For rule 4, add these three: the first two take the sh
 whole one.
 
     ฬี นาฬิกา กีฬา
+
+For the two typing corrections: the first three are shown corrected, the last two keep the ่ that was typed.
+
+    เเม่ นะค่ะ ขอบคุณนะค่ะ ชนะค่ะ สถานะค่ะ
 
 Set them at every weight and width you make. Then prove the test can fail: put a wide mark over ป on purpose
 and see that you notice.

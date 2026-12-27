@@ -5,7 +5,7 @@ are what the sources build.
 
 ## The environment
 
-The fonts of release 1.001 were built and checked with:
+The fonts of releases 1.001 and 1.002 were built and checked with:
 
 | | Version |
 |---|---|
@@ -53,7 +53,7 @@ Two checks. The first asks whether the two fonts hold the same; the second, whet
 
 **The same content.** `tools/compare.py` compares a font in `fonts/` with the fresh build: every drawing point
 for point, every composite, width and side bearing, the characters, the line measures, where each mark stands
-on each glyph, and the shaping of about 160,000 strings.
+on each glyph, and the shaping of about 160,000 strings and of the words in `tests/thai-regression.txt`.
 
     python tools/compare.py fonts/OpenEkkamai-Regular.ttf build/OpenEkkamai-Regular.ttf
     python tools/compare.py fonts/OpenEkkamaiLooped-Regular.ttf build/OpenEkkamaiLooped-Regular.ttf

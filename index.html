@@ -163,7 +163,7 @@
   <section id="rules">
     <p class="eyebrow">Shaping</p>
     <h2>What the font does before you see it</h2>
-    <p class="lead">A Thai font does not show exactly what is typed. It works in two steps. Substitution: six rules (the ccmp feature) each swap one form of a glyph for another. Positioning: anchors in the glyphs say where each mark then sits (the mark and mkmk features). Each card draws one word twice: without the step, and as the font sets it. What the step changed is in gold.</p>
+    <p class="lead">A Thai font does not show exactly what is typed. It works in two steps. Substitution: six rules (the ccmp feature) each swap one form of a glyph for another. Positioning: anchors in the glyphs say where each mark then sits (the mark and mkmk features). Each card draws one word twice: without the step, and as the font sets it. What the step changed is in gold. The last two cards are typing corrections: the font shows what was meant, and the text stays as typed.</p>
     <div id="rule-list" class="rules"></div>
   </section>
 
@@ -233,6 +233,7 @@
       var off = r.runs[state.style].off, on = r.runs[state.style].on;
       var changed = [];
       on.g.forEach(function (g, i) { var o = off.g[i]; if (!o || o[0] !== g[0] || o[1] !== g[1] || o[2] !== g[2]) changed.push(i); });
+      if (r.gold) changed = r.gold;   // a typing correction leaves fewer glyphs: its changed place is given
       // as wide as the word, or as its ink where that reaches past the word's own width; the same for both pictures
       var box = inkBox(on, glyphs, inkBox(off, glyphs, [0, 0, Math.max(off.w, on.w), 0]));
       var names = on.g.map(function (g, i) { return changed.indexOf(i) >= 0 ? '<b>' + esc(g[0]) + '</b>' : esc(g[0]); }).join(' · ');

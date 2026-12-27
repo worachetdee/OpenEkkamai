@@ -46,7 +46,7 @@ alone here, because they work from Glyphs' own list of anchors and this source h
 
 ## Feature code
 
-The code is in `File > Font Info… > Features`. Leave the six rules as they are, and:
+The code is in `File > Font Info… > Features`. Leave the rules as they are, and:
 
 - Do not press `Update` there. It makes and renews generated classes and features, and Glyphs can generate a
   `ccmp` of its own.

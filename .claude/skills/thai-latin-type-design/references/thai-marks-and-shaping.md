@@ -28,6 +28,14 @@ follow, `_top` and `_bottom` on the marks, `tone` on upper vowels and on the rin
 Write only the substitution rules by hand. Let the build make `mark`, `mkmk` and `kern` from the anchors and the
 kerning: placement written by hand drifts from the drawings.
 
+**The same feature can correct typing.** OpenEkkamai shows เ typed twice as แ, and นะค่ะ as นะคะ. Such a rule
+changes what is shown and never the text, so say that wherever you describe it. It reads words, not shapes,
+which asks three things of it. Its exceptions: ชนะค่ะ, สถานะค่ะ and พยัญชนะค่ะ are right as typed, so the rule
+names what may stand before นะ and leaves those alone. A way out for the writer: a zero-width non-joiner
+(U+200C) in the middle switches it off. And its words in the regression strings, the exceptions too: no
+generated sequence of consonant and marks holds a five-character word, so a check built on those cannot see
+the rule at all.
+
 ## When a word sets wrongly
 
 1. Shape the word and read the glyph names the font chose, before looking at any outline. A built font calls

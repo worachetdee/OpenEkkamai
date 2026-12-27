@@ -24,7 +24,8 @@ rules. Only the drawing differs, so the two can be read side by side: open ก i
 
 Both fonts are open: use them, change them, and make a font of your own from them under a name of your own.
 
-Version 1.000 was Ekkamai Vibe 2.101 point for point. Version 1.001 corrects what an audit found in it, and
+Version 1.000 was Ekkamai Vibe 2.101 point for point. Version 1.001 corrects what an audit found in it.
+Version 1.002 adds two typing corrections: เ typed twice is shown as แ, and นะค่ะ is shown as นะคะ.
 [CHANGELOG.md](CHANGELOG.md) lists every change.
 
 OpenEkkamai is one weight. The whole family, with every weight from Thin to Bold in three widths, upright and
@@ -52,8 +53,8 @@ rule switched off and on, and all 317 glyphs with their names, anchors and the o
 | `template/OpenEkkamai-Template.ufo` | The same structure as an empty source. Every slot, anchor and shaping rule is there; the drawings are yours to make |
 | `structure/glyphs.csv` | The arrangement: 317 glyphs in 18 groups, each with a readable name, its code point and what it is for |
 | `structure/README.md` | The arrangement explained: the groups, the helper glyphs Thai needs, how marks are placed |
-| `features/thai.fea` | Thai shaping as readable feature code: six rules, each with its reason |
-| `docs/thai-shaping.md` | The six rules shown on real words |
+| `features/thai.fea` | Thai shaping as readable feature code: six rules, each with its reason, and two typing corrections |
+| `docs/thai-shaping.md` | The six rules shown on real words, and the two corrections |
 | `docs/first-letters.md` | A first walk: five drawings in the template, built into a font that sets one Thai word |
 | `docs/editors/` | Working in a font editor: FontLab, Glyphs, FontForge and RoboFont, and what each has to leave alone in the source |
 | `AGENTS.md`, `docs/working-with-an-agent.md` | For work with an AI agent: the brief an agent reads (rules, checks, what was learned), and prompts to start from |
@@ -110,10 +111,10 @@ original: every character is mapped and drawn, every accented letter is as wide 
 a letter or another mark in the test strings, the licence and embedding records are right, the template builds,
 and the release archive holds what it should. It runs on every push, with FontBakery beside it.
 
-For 1.001, `tools/qa.py` finds no fail in either font. Five findings are known and put off to version 1.010,
+For 1.002, `tools/qa.py` finds no fail in either font. Five findings are known and put off to version 1.010,
 all of them about the line measures; `tests/known-issues.json` names each with its reason. 45 warnings remain,
 every one in the report: accents that follow the body of a slab letter, details of outlines as they were
-drawn, the line measures. The 29 tests of the tools pass, and both fonts are byte for byte what their sources
+drawn, the line measures. The 31 tests of the tools pass, and both fonts are byte for byte what their sources
 build. FontBakery finds 1 fail in each font with its universal profile (the fonts are not hinted, so they
 carry no smart dropout control) and 7 with its Google Fonts profile; [docs/fontbakery.md](docs/fontbakery.md)
 says what each one is.

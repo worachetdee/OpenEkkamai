@@ -34,7 +34,7 @@ In the template every slot already has the anchors it needs. You only move them.
 
 ## Feature code
 
-The `Features` button in the Font Overview's toolbar opens the feature code. Leave the six rules as they are,
+The `Features` button in the Font Overview's toolbar opens the feature code. Leave the rules as they are,
 and do not write a `kern` feature there: one written in the file takes the place of your kerning pairs.
 
 ## Save
