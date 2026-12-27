@@ -1,0 +1,112 @@
+# Thai shaping for a font arranged as structure/glyphs.csv.
+#
+# Everything here is one feature, ccmp ("glyph composition and decomposition"), which every shaping engine applies
+# to Thai without being asked. It does five things, all by swapping one form of a glyph for another:
+#
+#   1. takes sara am apart into its ring and aa, and puts a tone mark typed before it onto the ring;
+#   2. removes the lower part of yo ying and tho than when a lower vowel follows;
+#   3. sets a lower vowel lower under a letter whose own stroke goes below the line;
+#   4. cuts the tail of lo chula short when an upper mark follows;
+#   5. sets an upper mark further left after a letter with a tall stroke.
+#
+# Where the marks then sit is not decided here: the mark and mkmk features do that from the anchors in the glyphs
+# (top, bottom and tone), and the build writes those two features by itself.
+
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+languagesystem thai dflt;
+
+@tone         = [maiEk-thai maiTho-thai maiTri-thai maiChattawa-thai thanthakhat-thai];
+@above        = [@tone maiHanakat-thai saraI-thai saraIi-thai saraUe-thai saraUee-thai maitaikhu-thai nikhahit-thai nikhahit-thai.am];
+@above_narrow = [maiEk-thai.narrow maiTho-thai.narrow maiTri-thai.narrow maiChattawa-thai.narrow thanthakhat-thai.narrow
+                 maiHanakat-thai.narrow saraI-thai.narrow saraIi-thai.narrow saraUe-thai.narrow saraUee-thai.narrow maitaikhu-thai.narrow
+                 nikhahit-thai.narrow nikhahit-thai.narrow];
+@narrow       = [maiEk-thai.narrow maiTho-thai.narrow maiTri-thai.narrow maiChattawa-thai.narrow thanthakhat-thai.narrow
+                 maiHanakat-thai.narrow saraI-thai.narrow saraIi-thai.narrow saraUe-thai.narrow saraUee-thai.narrow maitaikhu-thai.narrow
+                 nikhahit-thai.narrow];
+@below        = [saraU-thai saraUu-thai phinthu-thai];
+@below_low    = [saraU-thai.low saraUu-thai.low phinthu-thai.low];
+@tall         = [poPla-thai foFa-thai foFan-thai];                    # their right-hand stroke rises above the body
+@descending   = [doChada-thai toPatak-thai ru-thai lu-thai];          # their own stroke goes below the line
+@lower_part   = [yoYing-thai thoThan-thai];                           # their lower part gives way to a lower vowel
+
+# ---- the single swaps, used by the rules below
+
+lookup tone_with_ring {
+    sub maiEk-thai       by nikhahit-thai.am maiEk-thai;
+    sub maiTho-thai      by nikhahit-thai.am maiTho-thai;
+    sub maiTri-thai      by nikhahit-thai.am maiTri-thai;
+    sub maiChattawa-thai by nikhahit-thai.am maiChattawa-thai;
+    sub thanthakhat-thai by nikhahit-thai.am thanthakhat-thai;
+} tone_with_ring;
+
+lookup am_to_aa {
+    sub saraAm-thai by saraAa-thai;
+} am_to_aa;
+
+lookup ring_for_am {
+    sub nikhahit-thai by nikhahit-thai.am;
+} ring_for_am;
+
+lookup without_lower_part {
+    sub yoYing-thai by yoYing-thai.less;
+    sub thoThan-thai by thoThan-thai.less;
+} without_lower_part;
+
+lookup lower {
+    sub @below by @below_low;
+} lower;
+
+lookup short_tail {
+    sub loChula-thai by loChula-thai.short;
+} short_tail;
+
+lookup further_left {
+    sub @above by @above_narrow;
+} further_left;
+
+feature ccmp {
+
+    # 1. Sara am. Typed as consonant, tone, sara am; drawn as consonant, ring, tone, aa.
+    lookup am_tone {
+        sub @tone' lookup tone_with_ring saraAm-thai;
+    } am_tone;
+    lookup am_after_tone {
+        sub nikhahit-thai.am @tone saraAm-thai' lookup am_to_aa;
+    } am_after_tone;
+    lookup am_alone {
+        sub saraAm-thai by nikhahit-thai.am saraAa-thai;
+    } am_alone;
+    # Many engines take sara am apart before the font is asked: what arrives is the ring and aa. Same result.
+    lookup am_already_apart {
+        sub nikhahit-thai' lookup ring_for_am saraAa-thai;
+        sub nikhahit-thai' lookup ring_for_am @tone saraAa-thai;
+    } am_already_apart;
+
+    # 2. Yo ying and tho than give up their lower part to a lower vowel.
+    lookup lower_part {
+        sub @lower_part' lookup without_lower_part @below;
+    } lower_part;
+
+    # 3. A lower vowel under a letter that itself goes below the line. (Also when the tone was typed first.)
+    lookup under_descending {
+        sub @descending @below' lookup lower;
+        sub @descending @tone @below' lookup lower;
+    } under_descending;
+
+    # 4. Lo chula before an upper mark. (Also when a lower vowel stands between.)
+    lookup chula {
+        sub loChula-thai' lookup short_tail @above;
+        sub loChula-thai' lookup short_tail @below @above;
+    } chula;
+
+    # 5. Upper marks after a tall letter: the first mark, then the mark on top of it, with or without a lower
+    #    vowel between.
+    lookup after_tall {
+        sub @tall @above' lookup further_left;
+        sub @tall @narrow @above' lookup further_left;
+        sub @tall @below @above' lookup further_left;
+        sub @tall @below @narrow @above' lookup further_left;
+    } after_tall;
+
+} ccmp;

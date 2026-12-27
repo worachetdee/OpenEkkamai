@@ -1,0 +1,308 @@
+order,group,name,production_name,unicode,character,kind,note,source_name
+0,technical,.notdef,.notdef,,,drawn,Shown for a character the font does not have,.notdef
+1,technical,space,space,U+0020,,space,,space
+2,technical,uni00A0,uni00A0,U+00A0,,space,,uni00A0
+3,technical,uni25CC,uni25CC,U+25CC,◌,drawn,,uni25CC
+4,latin-uppercase,A,A,U+0041,A,drawn,,A
+5,latin-uppercase,B,B,U+0042,B,drawn,,B
+6,latin-uppercase,C,C,U+0043,C,drawn,,C
+7,latin-uppercase,D,D,U+0044,D,drawn,,D
+8,latin-uppercase,E,E,U+0045,E,drawn,,E
+9,latin-uppercase,F,F,U+0046,F,drawn,,F
+10,latin-uppercase,G,G,U+0047,G,drawn,,G
+11,latin-uppercase,H,H,U+0048,H,drawn,,H
+12,latin-uppercase,I,I,U+0049,I,drawn,,I
+13,latin-uppercase,J,J,U+004A,J,drawn,,J
+14,latin-uppercase,K,K,U+004B,K,drawn,,K
+15,latin-uppercase,L,L,U+004C,L,drawn,,L
+16,latin-uppercase,M,M,U+004D,M,drawn,,M
+17,latin-uppercase,N,N,U+004E,N,drawn,,N
+18,latin-uppercase,O,O,U+004F,O,drawn,,O
+19,latin-uppercase,P,P,U+0050,P,drawn,,P
+20,latin-uppercase,Q,Q,U+0051,Q,drawn,,Q
+21,latin-uppercase,R,R,U+0052,R,drawn,,R
+22,latin-uppercase,S,S,U+0053,S,drawn,,S
+23,latin-uppercase,T,T,U+0054,T,drawn,,T
+24,latin-uppercase,U,U,U+0055,U,drawn,,U
+25,latin-uppercase,V,V,U+0056,V,drawn,,V
+26,latin-uppercase,W,W,U+0057,W,drawn,,W
+27,latin-uppercase,X,X,U+0058,X,drawn,,X
+28,latin-uppercase,Y,Y,U+0059,Y,drawn,,Y
+29,latin-uppercase,Z,Z,U+005A,Z,drawn,,Z
+30,latin-lowercase,a,a,U+0061,a,drawn,,a
+31,latin-lowercase,b,b,U+0062,b,drawn,,b
+32,latin-lowercase,c,c,U+0063,c,drawn,,c
+33,latin-lowercase,d,d,U+0064,d,drawn,,d
+34,latin-lowercase,e,e,U+0065,e,drawn,,e
+35,latin-lowercase,f,f,U+0066,f,drawn,,f
+36,latin-lowercase,g,g,U+0067,g,drawn,,g
+37,latin-lowercase,h,h,U+0068,h,drawn,,h
+38,latin-lowercase,i,i,U+0069,i,drawn,,i
+39,latin-lowercase,j,j,U+006A,j,drawn,,j
+40,latin-lowercase,k,k,U+006B,k,drawn,,k
+41,latin-lowercase,l,l,U+006C,l,drawn,,l
+42,latin-lowercase,m,m,U+006D,m,drawn,,m
+43,latin-lowercase,n,n,U+006E,n,drawn,,n
+44,latin-lowercase,o,o,U+006F,o,drawn,,o
+45,latin-lowercase,p,p,U+0070,p,drawn,,p
+46,latin-lowercase,q,q,U+0071,q,drawn,,q
+47,latin-lowercase,r,r,U+0072,r,drawn,,r
+48,latin-lowercase,s,s,U+0073,s,drawn,,s
+49,latin-lowercase,t,t,U+0074,t,drawn,,t
+50,latin-lowercase,u,u,U+0075,u,drawn,,u
+51,latin-lowercase,v,v,U+0076,v,drawn,,v
+52,latin-lowercase,w,w,U+0077,w,drawn,,w
+53,latin-lowercase,x,x,U+0078,x,drawn,,x
+54,latin-lowercase,y,y,U+0079,y,drawn,,y
+55,latin-lowercase,z,z,U+007A,z,drawn,,z
+56,latin-lowercase,dotlessi,dotlessi,U+0131,ı,drawn,,dotlessi
+57,latin-accents,grave,grave,U+0060,`,drawn,,grave
+58,latin-accents,dieresis,dieresis,U+00A8,¨,drawn,,dieresis
+59,latin-accents,macron,macron,U+00AF,¯,drawn,,macron
+60,latin-accents,acute,acute,U+00B4,´,drawn,,acute
+61,latin-accents,cedilla,cedilla,U+00B8,¸,drawn,,cedilla
+62,latin-accents,circumflex,circumflex,U+02C6,ˆ,drawn,,circumflex
+63,latin-accents,caron,caron,U+02C7,ˇ,drawn,,caron
+64,latin-accents,ring,ring,U+02DA,˚,drawn,,ring
+65,latin-accents,tilde,tilde,U+02DC,˜,drawn,,tilde
+66,latin-uppercase-accented,Agrave,Agrave,U+00C0,À,composite,A + grave,Agrave
+67,latin-uppercase-accented,Aacute,Aacute,U+00C1,Á,composite,A + acute,Aacute
+68,latin-uppercase-accented,Acircumflex,Acircumflex,U+00C2,Â,composite,A + circumflex,Acircumflex
+69,latin-uppercase-accented,Atilde,Atilde,U+00C3,Ã,composite,A + tilde,Atilde
+70,latin-uppercase-accented,Adieresis,Adieresis,U+00C4,Ä,composite,A + dieresis,Adieresis
+71,latin-uppercase-accented,Aring,Aring,U+00C5,Å,composite,A + ring,Aring
+72,latin-uppercase-accented,Ccedilla,Ccedilla,U+00C7,Ç,composite,C + cedilla,Ccedilla
+73,latin-uppercase-accented,Egrave,Egrave,U+00C8,È,composite,E + grave,Egrave
+74,latin-uppercase-accented,Eacute,Eacute,U+00C9,É,composite,E + acute,Eacute
+75,latin-uppercase-accented,Ecircumflex,Ecircumflex,U+00CA,Ê,composite,E + circumflex,Ecircumflex
+76,latin-uppercase-accented,Edieresis,Edieresis,U+00CB,Ë,composite,E + dieresis,Edieresis
+77,latin-uppercase-accented,Igrave,Igrave,U+00CC,Ì,composite,I + grave,Igrave
+78,latin-uppercase-accented,Iacute,Iacute,U+00CD,Í,composite,I + acute,Iacute
+79,latin-uppercase-accented,Icircumflex,Icircumflex,U+00CE,Î,composite,I + circumflex,Icircumflex
+80,latin-uppercase-accented,Idieresis,Idieresis,U+00CF,Ï,composite,I + dieresis,Idieresis
+81,latin-uppercase-accented,Ntilde,Ntilde,U+00D1,Ñ,composite,N + tilde,Ntilde
+82,latin-uppercase-accented,Ograve,Ograve,U+00D2,Ò,composite,O + grave,Ograve
+83,latin-uppercase-accented,Oacute,Oacute,U+00D3,Ó,composite,O + acute,Oacute
+84,latin-uppercase-accented,Ocircumflex,Ocircumflex,U+00D4,Ô,composite,O + circumflex,Ocircumflex
+85,latin-uppercase-accented,Otilde,Otilde,U+00D5,Õ,composite,O + tilde,Otilde
+86,latin-uppercase-accented,Odieresis,Odieresis,U+00D6,Ö,composite,O + dieresis,Odieresis
+87,latin-uppercase-accented,Ugrave,Ugrave,U+00D9,Ù,composite,U + grave,Ugrave
+88,latin-uppercase-accented,Uacute,Uacute,U+00DA,Ú,composite,U + acute,Uacute
+89,latin-uppercase-accented,Ucircumflex,Ucircumflex,U+00DB,Û,composite,U + circumflex,uni00DB
+90,latin-uppercase-accented,Udieresis,Udieresis,U+00DC,Ü,composite,U + dieresis,uni00DC
+91,latin-uppercase-accented,Yacute,Yacute,U+00DD,Ý,composite,Y + acute,uni00DD
+92,latin-uppercase-accented,Scaron,Scaron,U+0160,Š,composite,S + caron,Scaron
+93,latin-uppercase-accented,Ydieresis,Ydieresis,U+0178,Ÿ,composite,Y + dieresis,Ydieresis
+94,latin-uppercase-accented,Zcaron,Zcaron,U+017D,Ž,composite,Z + caron,Zcaron
+95,latin-lowercase-accented,agrave,agrave,U+00E0,à,composite,a + grave,agrave
+96,latin-lowercase-accented,aacute,aacute,U+00E1,á,composite,a + acute,aacute
+97,latin-lowercase-accented,acircumflex,acircumflex,U+00E2,â,composite,a + circumflex,acircumflex
+98,latin-lowercase-accented,atilde,atilde,U+00E3,ã,composite,a + tilde,atilde
+99,latin-lowercase-accented,adieresis,adieresis,U+00E4,ä,composite,a + dieresis,adieresis
+100,latin-lowercase-accented,aring,aring,U+00E5,å,composite,a + ring,aring
+101,latin-lowercase-accented,ccedilla,ccedilla,U+00E7,ç,composite,c + cedilla,ccedilla
+102,latin-lowercase-accented,egrave,egrave,U+00E8,è,composite,e + grave,egrave
+103,latin-lowercase-accented,eacute,eacute,U+00E9,é,composite,e + acute,eacute
+104,latin-lowercase-accented,ecircumflex,ecircumflex,U+00EA,ê,composite,e + circumflex,ecircumflex
+105,latin-lowercase-accented,edieresis,edieresis,U+00EB,ë,composite,e + dieresis,edieresis
+106,latin-lowercase-accented,igrave,igrave,U+00EC,ì,composite,dotlessi + grave,igrave
+107,latin-lowercase-accented,iacute,iacute,U+00ED,í,composite,dotlessi + acute,iacute
+108,latin-lowercase-accented,icircumflex,icircumflex,U+00EE,î,composite,dotlessi + circumflex,icircumflex
+109,latin-lowercase-accented,idieresis,idieresis,U+00EF,ï,composite,dotlessi + dieresis,idieresis
+110,latin-lowercase-accented,ntilde,ntilde,U+00F1,ñ,composite,n + tilde,ntilde
+111,latin-lowercase-accented,ograve,ograve,U+00F2,ò,composite,o + grave,ograve
+112,latin-lowercase-accented,oacute,oacute,U+00F3,ó,composite,o + acute,oacute
+113,latin-lowercase-accented,ocircumflex,ocircumflex,U+00F4,ô,composite,o + circumflex,ocircumflex
+114,latin-lowercase-accented,otilde,otilde,U+00F5,õ,composite,o + tilde,otilde
+115,latin-lowercase-accented,odieresis,odieresis,U+00F6,ö,composite,o + dieresis,odieresis
+116,latin-lowercase-accented,ugrave,ugrave,U+00F9,ù,composite,u + grave,ugrave
+117,latin-lowercase-accented,uacute,uacute,U+00FA,ú,composite,u + acute,uacute
+118,latin-lowercase-accented,ucircumflex,ucircumflex,U+00FB,û,composite,u + circumflex,ucircumflex
+119,latin-lowercase-accented,udieresis,udieresis,U+00FC,ü,composite,u + dieresis,udieresis
+120,latin-lowercase-accented,yacute,yacute,U+00FD,ý,composite,y + acute,yacute
+121,latin-lowercase-accented,ydieresis,ydieresis,U+00FF,ÿ,drawn,,ydieresis
+122,latin-lowercase-accented,scaron,scaron,U+0161,š,composite,s + caron,scaron
+123,latin-lowercase-accented,zcaron,zcaron,U+017E,ž,composite,z + caron,zcaron
+124,figures,zero,zero,U+0030,0,drawn,,zero
+125,figures,one,one,U+0031,1,drawn,,one
+126,figures,two,two,U+0032,2,drawn,,two
+127,figures,three,three,U+0033,3,drawn,,three
+128,figures,four,four,U+0034,4,drawn,,four
+129,figures,five,five,U+0035,5,drawn,,five
+130,figures,six,six,U+0036,6,drawn,,six
+131,figures,seven,seven,U+0037,7,drawn,,seven
+132,figures,eight,eight,U+0038,8,drawn,,eight
+133,figures,nine,nine,U+0039,9,drawn,,nine
+134,figures,uni00B2,uni00B2,U+00B2,²,drawn,,twosuperior
+135,figures,uni00B3,uni00B3,U+00B3,³,drawn,,threesuperior
+136,figures,uni00B9,uni00B9,U+00B9,¹,drawn,,onesuperior
+137,figures,onequarter,onequarter,U+00BC,¼,drawn,,onequarter
+138,figures,onehalf,onehalf,U+00BD,½,drawn,,onehalf
+139,figures,threequarters,threequarters,U+00BE,¾,drawn,,threequarters
+140,figures,uni2074,uni2074,U+2074,⁴,drawn,,foursuperior
+141,punctuation,exclam,exclam,U+0021,!,drawn,,exclam
+142,punctuation,quotedbl,quotedbl,U+0022,"""",drawn,,quotedbl
+143,punctuation,numbersign,numbersign,U+0023,#,drawn,,numbersign
+144,punctuation,percent,percent,U+0025,%,drawn,,percent
+145,punctuation,ampersand,ampersand,U+0026,&,drawn,,ampersand
+146,punctuation,quotesingle,quotesingle,U+0027,',drawn,,quotesingle
+147,punctuation,parenleft,parenleft,U+0028,(,drawn,,parenleft
+148,punctuation,parenright,parenright,U+0029,),drawn,,parenright
+149,punctuation,asterisk,asterisk,U+002A,*,drawn,,asterisk
+150,punctuation,comma,comma,U+002C,",",drawn,,comma
+151,punctuation,hyphen,hyphen,U+002D,-,drawn,,hyphen
+152,punctuation,period,period,U+002E,.,drawn,,period
+153,punctuation,slash,slash,U+002F,/,drawn,,slash
+154,punctuation,colon,colon,U+003A,:,drawn,,colon
+155,punctuation,semicolon,semicolon,U+003B,;,drawn,,semicolon
+156,punctuation,question,question,U+003F,?,drawn,,question
+157,punctuation,at,at,U+0040,@,drawn,,at
+158,punctuation,bracketleft,bracketleft,U+005B,[,drawn,,bracketleft
+159,punctuation,backslash,backslash,U+005C,\,drawn,,backslash
+160,punctuation,bracketright,bracketright,U+005D,],drawn,,bracketright
+161,punctuation,underscore,underscore,U+005F,_,drawn,,underscore
+162,punctuation,braceleft,braceleft,U+007B,{,drawn,,braceleft
+163,punctuation,braceright,braceright,U+007D,},drawn,,braceright
+164,punctuation,periodcentered,periodcentered,U+00B7,·,drawn,,periodcentered
+165,punctuation,endash,endash,U+2013,–,drawn,,uni0096
+166,punctuation,emdash,emdash,U+2014,—,drawn,,uni0097
+167,punctuation,quoteleft,quoteleft,U+2018,‘,drawn,,uni0091
+168,punctuation,quoteright,quoteright,U+2019,’,drawn,,uni0092
+169,punctuation,quotedblleft,quotedblleft,U+201C,“,drawn,,uni0093
+170,punctuation,quotedblright,quotedblright,U+201D,”,drawn,,uni0094
+171,punctuation,bullet,bullet,U+2022,•,drawn,,uni0095
+172,punctuation,ellipsis,ellipsis,U+2026,…,drawn,,uni0085
+173,punctuation,perthousand,perthousand,U+2030,‰,drawn,,perthousand
+174,symbols,dollar,dollar,U+0024,$,drawn,,dollar
+175,symbols,plus,plus,U+002B,+,drawn,,plus
+176,symbols,less,less,U+003C,<,drawn,,less
+177,symbols,equal,equal,U+003D,=,drawn,,equal
+178,symbols,greater,greater,U+003E,>,drawn,,greater
+179,symbols,asciicircum,asciicircum,U+005E,^,drawn,,asciicircum
+180,symbols,bar,bar,U+007C,|,drawn,,bar
+181,symbols,asciitilde,asciitilde,U+007E,~,drawn,,asciitilde
+182,symbols,cent,cent,U+00A2,¢,drawn,,cent
+183,symbols,sterling,sterling,U+00A3,£,drawn,,sterling
+184,symbols,yen,yen,U+00A5,¥,drawn,,yen
+185,symbols,copyright,copyright,U+00A9,©,drawn,,copyright
+186,symbols,registered,registered,U+00AE,®,drawn,,registered
+187,symbols,degree,degree,U+00B0,°,drawn,,degree
+188,symbols,plusminus,plusminus,U+00B1,±,drawn,,plusminus
+189,symbols,mu,mu,U+00B5,µ,drawn,,mu
+190,symbols,multiply,multiply,U+00D7,×,drawn,,multiply
+191,symbols,divide,divide,U+00F7,÷,drawn,,divide
+192,symbols,pi,pi,U+03C0,π,drawn,,pi
+193,symbols,Euro,Euro,U+20AC,€,drawn,,Euro
+194,symbols,minus,minus,U+2212,−,drawn,,minus
+195,symbols,radical,radical,U+221A,√,drawn,,radical
+196,symbols,infinity,infinity,U+221E,∞,drawn,,infinity
+197,symbols,approxequal,approxequal,U+2248,≈,drawn,,approxequal
+198,symbols,notequal,notequal,U+2260,≠,drawn,,notequal
+199,symbols,lessequal,lessequal,U+2264,≤,drawn,,lessequal
+200,symbols,greaterequal,greaterequal,U+2265,≥,drawn,,greaterequal
+201,thai-consonants,koKai-thai,uni0E01,U+0E01,ก,drawn,,uni0E01
+202,thai-consonants,khoKhai-thai,uni0E02,U+0E02,ข,drawn,,uni0E02
+203,thai-consonants,khoKhuat-thai,uni0E03,U+0E03,ฃ,drawn,,uni0E03
+204,thai-consonants,khoKhwai-thai,uni0E04,U+0E04,ค,drawn,,uni0E04
+205,thai-consonants,khoKhon-thai,uni0E05,U+0E05,ฅ,drawn,,uni0E05
+206,thai-consonants,khoRakhang-thai,uni0E06,U+0E06,ฆ,drawn,,uni0E06
+207,thai-consonants,ngoNgu-thai,uni0E07,U+0E07,ง,drawn,,uni0E07
+208,thai-consonants,choChan-thai,uni0E08,U+0E08,จ,drawn,,uni0E08
+209,thai-consonants,choChing-thai,uni0E09,U+0E09,ฉ,drawn,,uni0E09
+210,thai-consonants,choChang-thai,uni0E0A,U+0E0A,ช,drawn,,uni0E0A
+211,thai-consonants,soSo-thai,uni0E0B,U+0E0B,ซ,drawn,,uni0E0B
+212,thai-consonants,choChoe-thai,uni0E0C,U+0E0C,ฌ,drawn,,uni0E0C
+213,thai-consonants,yoYing-thai,uni0E0D,U+0E0D,ญ,drawn,,uni0E0D
+214,thai-consonants,doChada-thai,uni0E0E,U+0E0E,ฎ,drawn,,uni0E0E
+215,thai-consonants,toPatak-thai,uni0E0F,U+0E0F,ฏ,drawn,,uni0E0F
+216,thai-consonants,thoThan-thai,uni0E10,U+0E10,ฐ,drawn,,uni0E10
+217,thai-consonants,thoNangmontho-thai,uni0E11,U+0E11,ฑ,drawn,,uni0E11
+218,thai-consonants,thoPhuthao-thai,uni0E12,U+0E12,ฒ,drawn,,uni0E12
+219,thai-consonants,noNen-thai,uni0E13,U+0E13,ณ,drawn,,uni0E13
+220,thai-consonants,doDek-thai,uni0E14,U+0E14,ด,drawn,,uni0E14
+221,thai-consonants,toTao-thai,uni0E15,U+0E15,ต,drawn,,uni0E15
+222,thai-consonants,thoThung-thai,uni0E16,U+0E16,ถ,drawn,,uni0E16
+223,thai-consonants,thoThahan-thai,uni0E17,U+0E17,ท,drawn,,uni0E17
+224,thai-consonants,thoThong-thai,uni0E18,U+0E18,ธ,drawn,,uni0E18
+225,thai-consonants,noNu-thai,uni0E19,U+0E19,น,drawn,,uni0E19
+226,thai-consonants,boBaimai-thai,uni0E1A,U+0E1A,บ,drawn,,uni0E1A
+227,thai-consonants,poPla-thai,uni0E1B,U+0E1B,ป,drawn,,uni0E1B
+228,thai-consonants,phoPhung-thai,uni0E1C,U+0E1C,ผ,drawn,,uni0E1C
+229,thai-consonants,foFa-thai,uni0E1D,U+0E1D,ฝ,drawn,,uni0E1D
+230,thai-consonants,phoPhan-thai,uni0E1E,U+0E1E,พ,drawn,,uni0E1E
+231,thai-consonants,foFan-thai,uni0E1F,U+0E1F,ฟ,drawn,,uni0E1F
+232,thai-consonants,phoSamphao-thai,uni0E20,U+0E20,ภ,drawn,,uni0E20
+233,thai-consonants,moMa-thai,uni0E21,U+0E21,ม,drawn,,uni0E21
+234,thai-consonants,yoYak-thai,uni0E22,U+0E22,ย,drawn,,uni0E22
+235,thai-consonants,roRua-thai,uni0E23,U+0E23,ร,drawn,,uni0E23
+236,thai-consonants,ru-thai,uni0E24,U+0E24,ฤ,drawn,,uni0E24
+237,thai-consonants,loLing-thai,uni0E25,U+0E25,ล,drawn,,uni0E25
+238,thai-consonants,lu-thai,uni0E26,U+0E26,ฦ,drawn,,uni0E26
+239,thai-consonants,woWaen-thai,uni0E27,U+0E27,ว,drawn,,uni0E27
+240,thai-consonants,soSala-thai,uni0E28,U+0E28,ศ,drawn,,uni0E28
+241,thai-consonants,soRusi-thai,uni0E29,U+0E29,ษ,drawn,,uni0E29
+242,thai-consonants,soSua-thai,uni0E2A,U+0E2A,ส,drawn,,uni0E2A
+243,thai-consonants,hoHip-thai,uni0E2B,U+0E2B,ห,drawn,,uni0E2B
+244,thai-consonants,loChula-thai,uni0E2C,U+0E2C,ฬ,drawn,,uni0E2C
+245,thai-consonants,oAng-thai,uni0E2D,U+0E2D,อ,drawn,,uni0E2D
+246,thai-consonants,hoNokhuk-thai,uni0E2E,U+0E2E,ฮ,drawn,,uni0E2E
+247,thai-vowels-leading,saraE-thai,uni0E40,U+0E40,เ,drawn,,uni0E40
+248,thai-vowels-leading,saraAe-thai,uni0E41,U+0E41,แ,drawn,,uni0E41
+249,thai-vowels-leading,saraO-thai,uni0E42,U+0E42,โ,drawn,,uni0E42
+250,thai-vowels-leading,saraAiMaimuan-thai,uni0E43,U+0E43,ใ,drawn,,uni0E43
+251,thai-vowels-leading,saraAiMaimalai-thai,uni0E44,U+0E44,ไ,drawn,,uni0E44
+252,thai-vowels-following,saraA-thai,uni0E30,U+0E30,ะ,drawn,,uni0E30
+253,thai-vowels-following,saraAa-thai,uni0E32,U+0E32,า,drawn,,uni0E32
+254,thai-vowels-following,saraAm-thai,uni0E33,U+0E33,ำ,drawn,,uni0E33
+255,thai-vowels-following,lakkhangyao-thai,uni0E45,U+0E45,ๅ,drawn,,uni0E45
+256,thai-marks-above,maiHanakat-thai,uni0E31,U+0E31,ั,mark above,,uni0E31
+257,thai-marks-above,saraI-thai,uni0E34,U+0E34,ิ,mark above,,uni0E34
+258,thai-marks-above,saraIi-thai,uni0E35,U+0E35,ี,mark above,,uni0E35
+259,thai-marks-above,saraUe-thai,uni0E36,U+0E36,ึ,mark above,,uni0E36
+260,thai-marks-above,saraUee-thai,uni0E37,U+0E37,ื,mark above,,uni0E37
+261,thai-marks-above,maitaikhu-thai,uni0E47,U+0E47,็,mark above,,uni0E47
+262,thai-marks-above,nikhahit-thai,uni0E4D,U+0E4D,ํ,mark above,,uni0E4D
+263,thai-marks-above,yamakkan-thai,uni0E4E,U+0E4E,๎,mark above,Empty in the source: still to be drawn,uni0E4E
+264,thai-marks-below,saraU-thai,uni0E38,U+0E38,ุ,mark below,,uni0E38
+265,thai-marks-below,saraUu-thai,uni0E39,U+0E39,ู,mark below,,uni0E39
+266,thai-marks-below,phinthu-thai,uni0E3A,U+0E3A,ฺ,mark below,,uni0E3A
+267,thai-tone-marks,maiEk-thai,uni0E48,U+0E48,่,mark above,,uni0E48
+268,thai-tone-marks,maiTho-thai,uni0E49,U+0E49,้,mark above,,uni0E49
+269,thai-tone-marks,maiTri-thai,uni0E4A,U+0E4A,๊,mark above,,uni0E4A
+270,thai-tone-marks,maiChattawa-thai,uni0E4B,U+0E4B,๋,mark above,,uni0E4B
+271,thai-tone-marks,thanthakhat-thai,uni0E4C,U+0E4C,์,mark above,,uni0E4C
+272,thai-signs,paiyannoi-thai,uni0E2F,U+0E2F,ฯ,drawn,,uni0E2F
+273,thai-signs,baht-thai,uni0E3F,U+0E3F,฿,drawn,,uni0E3F
+274,thai-signs,maiyamok-thai,uni0E46,U+0E46,ๆ,drawn,,uni0E46
+275,thai-signs,fongman-thai,uni0E4F,U+0E4F,๏,drawn,,uni0E4F
+276,thai-signs,angkhankhu-thai,uni0E5A,U+0E5A,๚,empty,Empty in the source: still to be drawn,uni0E5A
+277,thai-signs,khomut-thai,uni0E5B,U+0E5B,๛,empty,Empty in the source: still to be drawn,uni0E5B
+278,thai-figures,zero-thai,uni0E50,U+0E50,๐,drawn,,uni0E50
+279,thai-figures,one-thai,uni0E51,U+0E51,๑,drawn,,uni0E51
+280,thai-figures,two-thai,uni0E52,U+0E52,๒,drawn,,uni0E52
+281,thai-figures,three-thai,uni0E53,U+0E53,๓,drawn,,uni0E53
+282,thai-figures,four-thai,uni0E54,U+0E54,๔,drawn,,uni0E54
+283,thai-figures,five-thai,uni0E55,U+0E55,๕,drawn,,uni0E55
+284,thai-figures,six-thai,uni0E56,U+0E56,๖,drawn,,uni0E56
+285,thai-figures,seven-thai,uni0E57,U+0E57,๗,drawn,,uni0E57
+286,thai-figures,eight-thai,uni0E58,U+0E58,๘,drawn,,uni0E58
+287,thai-figures,nine-thai,uni0E59,U+0E59,๙,drawn,,uni0E59
+288,thai-helpers,yoYing-thai.less,uni0E0D.less,,,drawn,"The letter without its lower part. Swapped in when a lower vowel follows, so the vowel takes that place",uni0E0D.less
+289,thai-helpers,thoThan-thai.less,uni0E10.less,,,drawn,"The letter without its lower part. Swapped in when a lower vowel follows, so the vowel takes that place",uni0E10.less
+290,thai-helpers,loChula-thai.short,uni0E2C.short,,,drawn,"The letter with its tail cut short. Swapped in when an upper mark follows, so the mark has room",uni0E2C.short
+291,thai-helpers,nikhahit-thai.am,uni0E4D.am,,,mark above,"The ring of sara am, set where it sits beside the following aa. Sara am is taken apart into this ring and aa, so a tone mark can stand on the ring",uni0E4D.am
+292,thai-helpers,maiHanakat-thai.narrow,uni0E31.narrow,,,mark above,"The mark set further left. Swapped in after a letter with a tall stroke, so the mark clears the stroke",uni0E31.narrow
+293,thai-helpers,saraI-thai.narrow,uni0E34.narrow,,,mark above,"The mark set further left. Swapped in after a letter with a tall stroke, so the mark clears the stroke",uni0E34.narrow
+294,thai-helpers,saraIi-thai.narrow,uni0E35.narrow,,,mark above,"The mark set further left. Swapped in after a letter with a tall stroke, so the mark clears the stroke",uni0E35.narrow
+295,thai-helpers,saraUe-thai.narrow,uni0E36.narrow,,,mark above,"The mark set further left. Swapped in after a letter with a tall stroke, so the mark clears the stroke",uni0E36.narrow
+296,thai-helpers,saraUee-thai.narrow,uni0E37.narrow,,,mark above,"The mark set further left. Swapped in after a letter with a tall stroke, so the mark clears the stroke",uni0E37.narrow
+297,thai-helpers,maitaikhu-thai.narrow,uni0E47.narrow,,,mark above,"The mark set further left. Swapped in after a letter with a tall stroke, so the mark clears the stroke",uni0E47.narrow
+298,thai-helpers,maiEk-thai.narrow,uni0E48.narrow,,,mark above,"The mark set further left. Swapped in after a letter with a tall stroke, so the mark clears the stroke",uni0E48.narrow
+299,thai-helpers,maiTho-thai.narrow,uni0E49.narrow,,,mark above,"The mark set further left. Swapped in after a letter with a tall stroke, so the mark clears the stroke",uni0E49.narrow
+300,thai-helpers,maiTri-thai.narrow,uni0E4A.narrow,,,mark above,"The mark set further left. Swapped in after a letter with a tall stroke, so the mark clears the stroke",uni0E4A.narrow
+301,thai-helpers,maiChattawa-thai.narrow,uni0E4B.narrow,,,mark above,"The mark set further left. Swapped in after a letter with a tall stroke, so the mark clears the stroke",uni0E4B.narrow
+302,thai-helpers,thanthakhat-thai.narrow,uni0E4C.narrow,,,mark above,"The mark set further left. Swapped in after a letter with a tall stroke, so the mark clears the stroke",uni0E4C.narrow
+303,thai-helpers,nikhahit-thai.narrow,uni0E4D.narrow,,,mark above,"The mark set further left. Swapped in after a letter with a tall stroke, so the mark clears the stroke",uni0E4D.narrow
+304,thai-helpers,saraU-thai.low,uni0E38.low,,,mark below,The lower vowel set lower. Swapped in under a letter whose own stroke goes below the line,uni0E38.low
+305,thai-helpers,saraUu-thai.low,uni0E39.low,,,mark below,The lower vowel set lower. Swapped in under a letter whose own stroke goes below the line,uni0E39.low
+306,thai-helpers,phinthu-thai.low,uni0E3A.low,,,mark below,The lower vowel set lower. Swapped in under a letter whose own stroke goes below the line,uni0E3A.low

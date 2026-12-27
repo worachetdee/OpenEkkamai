@@ -1,0 +1,12 @@
+source_name,unicode,why
+.null,,no code point and nothing refers to it (empty)
+copyright,U+012A,U+012A (LATIN CAPITAL LETTER I WITH MACRON) pointed at the glyph of COPYRIGHT SIGN
+registered,U+012B,U+012B (LATIN SMALL LETTER I WITH MACRON) pointed at the glyph of REGISTERED SIGN
+Ucircumflex,,no code point and nothing refers to it (empty)
+Udieresis,,no code point and nothing refers to it (empty)
+Yacute,,no code point and nothing refers to it (empty)
+Ibreve,,no code point and nothing refers to it (empty)
+uni0E3E,,no code point and nothing refers to it (empty)
+uni200B,,no code point and nothing refers to it (empty)
+uni0E0D.legacy,,no code point and nothing refers to it (has a drawing)
+.ttfautohint,,no code point and nothing refers to it (has a drawing)
