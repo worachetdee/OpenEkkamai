@@ -9,8 +9,9 @@ steps clearer or the structure more complete is welcome.
   have. [ROADMAP.md](ROADMAP.md) names the sets that are planned.
 - **Shaping cases the six rules miss.** A word that a font built from the template sets wrongly. Give the
   word, what you expected and what you got; `tools/show.py` makes the picture.
-- **A guide for your font editor.** How to open the template, find the anchors and export, in FontForge,
-  Glyphs, RoboFont or FontLab.
+- **The guides for font editors.** [docs/editors/](docs/editors/README.md) has a page each for FontLab, Glyphs,
+  FontForge and RoboFont. Only the FontForge page rests on a trial: if you use one of the others, try its
+  steps and correct what is wrong. A page for another editor is welcome too.
 - **Thai translations** of the documents in `docs/` and of `structure/README.md`.
 - **Clearer words.** A step in the documents that lost you.
 - **Faults in the tools.**

@@ -11,6 +11,9 @@ Not a release of the fonts: they are as in 1.001.
   in the two fonts and left in the template. The template now says "installable" (`openTypeOS2Type` is an empty
   list). If you started a font from the template before this, add the same to your `fontinfo.plist`.
   `tools/qa.py` now checks the font the template builds, and a test plants the fault.
+- **Guides for font editors**, new in `docs/editors/`: FontLab, Glyphs, FontForge and RoboFont, and which files
+  of the source an editor has to leave alone. The FontForge page rests on a trial with FontForge itself, run by script; the three
+  others are written from the editors' own manuals and are not yet tried.
 
 ## 1.001
 
