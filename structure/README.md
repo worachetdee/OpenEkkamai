@@ -24,7 +24,7 @@ It was read from Ekkamai Vibe 2.101 with `tools/arrange.py`.
 | 15 | thai-tone-marks | 5 | The four tone marks and the cancellation mark |
 | 16 | thai-signs | 6 | ฯ ๆ ฿ ๏ ๚ ๛ |
 | 17 | thai-figures | 10 | ๐ to ๙ |
-| 18 | thai-helpers | 19 | Second forms that shaping swaps in |
+| 18 | thai-helpers | 26 | Second forms that shaping swaps in |
 
 Inside a group the order is the order of Unicode.
 
@@ -59,6 +59,7 @@ Thai needs glyphs that no key types. Each one is a second form of a glyph, swapp
 | `.short` | ฬ | The letter with its tail cut short, so an upper mark has room: ฬ + ี |
 | `.am` | ํ | The ring of ำ. Sara am is taken apart into this ring and า, so a tone mark can stand on the ring: น้ำ |
 | `.narrow` | ั ิ ี ึ ื ็ ํ ่ ้ ๊ ๋ ์ | The mark set further left, clear of the tall stroke of ป ฝ ฟ: ปั้น |
+| `.back` | ั ็ ้ ๊ ๋ ์ ํ | The mark set back from a tall leading vowel that follows (ใ ไ โ): ได้ใจ |
 | `.low` | ุ ู ฺ | The lower vowel set lower, under ฎ ฏ ฤ ฦ whose own stroke goes below the line: ฎุ |
 
 ## How the marks are placed
@@ -81,5 +82,5 @@ The build writes the `mark` and `mkmk` features from these anchors. Nothing abou
 nothing referred to (build leftovers and empty doubles), and 2 code points that pointed at the wrong glyph
 (Ī and ī showed © and ®).
 
-Three Thai slots are in the arrangement and empty in the font it was read from: ๎ ๚ ๛. They are marked
-`empty`: still to be drawn.
+Three Thai slots were in the arrangement and empty in the font it was read from: ๎ ๚ ๛. They are drawn since
+version 1.001, which also added the slots for Ī, ī and ™.

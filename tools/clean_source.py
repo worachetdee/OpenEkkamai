@@ -1,7 +1,14 @@
 """Make a clean font source (UFO) from a compiled font and its arrangement.
 
     python3 tools/clean_source.py FONT.ttf OUT.ufo [--mode full|template|teaching] [--keep LIST.txt] [--family NAME]
-                                  [--arrangement GLYPHS.csv] [--style NAME] [--identity FILE.json]
+                                  [--arrangement GLYPHS.csv] [--style NAME] [--identity FILE.json] [--overwrite]
+
+The font read may be the original (its glyphs under the names of the arrangement's source_name column) or a
+font built from a clean source (its glyphs under production names such as uni0E01). Each row of the arrangement
+finds its glyph by name first, and by code point when no name fits.
+
+An output that already exists is left alone, and the script stops, unless --overwrite is given. With
+--overwrite the new source is first written in full beside the old one, and only then put in its place.
 
 The arrangement is structure/glyphs.csv (tools/arrange.py writes it). The source that comes out has:
 
@@ -22,6 +29,8 @@ import csv
 import json
 import os
 import shutil
+import sys
+import tempfile
 
 import ufoLib2
 from fontTools.pens.boundsPen import BoundsPen
@@ -83,7 +92,9 @@ def read_anchors(font, kind):
         for g, r in zip(st.Mark2Coverage.glyphs, st.Mark2Array.Mark2Record):
             if r.Mark2Anchor[0] is not None:
                 add(g, 'tone', r.Mark2Anchor[0])
-    return out
+    # one order in every source, however the font read arranged its tables
+    order = ('top', 'bottom', '_top', '_bottom', '_tone', 'tone')
+    return {g: sorted(a, key=lambda n: order.index(n[0])) for g, a in out.items()}
 
 
 def read_kerning(font):
@@ -106,17 +117,119 @@ def top_of(gs, name, low=False):
     return round(bp.bounds[1] if low else bp.bounds[3]) if bp.bounds else 0
 
 
-def make(src, out, mode='full', keep=(), family=None, arrangement=None, style=None, identity=None):
+def find_glyphs(font, rows):
+    """{row's readable name: the glyph of the font that fills that row}.
+
+    A row finds its glyph by name: the name the original font used (source_name), then the name a built font
+    carries (production_name), then the readable name itself. A row still without a glyph takes the glyph its
+    code point is mapped to, unless that glyph already belongs to another row: the original mapped two code
+    points to the wrong glyph (structure/cleaned-out.csv), and such a mapping must not be followed.
+    """
+    order, cmap = set(font.getGlyphOrder()), font.getBestCmap()
+    found, taken = {}, set()
+    for column in ('source_name', 'production_name', 'name'):
+        for r in rows:
+            g = r.get(column)
+            if r['name'] not in found and g and g in order and g not in taken:
+                found[r['name']] = g
+                taken.add(g)
+    for r in rows:
+        if r['name'] not in found and r['unicode']:
+            g = cmap.get(int(r['unicode'][2:], 16))
+            if g and g not in taken:
+                found[r['name']] = g
+                taken.add(g)
+    # a code point that leads to another glyph than the one found by name is worth a line: one of the two is wrong
+    for r in rows:
+        if r['name'] in found and r['unicode']:
+            g = cmap.get(int(r['unicode'][2:], 16))
+            if g and g != found[r['name']]:
+                print('note: %s is mapped to %s in the font read; the row %s takes the glyph %s'
+                      % (r['unicode'], g, r['name'], found[r['name']]), file=sys.stderr)
+    missing = [r['name'] for r in rows if r['name'] not in found]
+    if missing:
+        raise SystemExit('the font has no glyph for %d row(s) of the arrangement: %s' % (len(missing), ' '.join(missing)))
+    return found
+
+
+def is_ufo(path):
+    """True for a directory that is a UFO: named .ufo, a real directory, with a metainfo.plist inside."""
+    return (path.rstrip(os.sep).endswith('.ufo') and os.path.isdir(path) and not os.path.islink(path)
+            and os.path.isfile(os.path.join(path, 'metainfo.plist')))
+
+
+def check_output(out, overwrite):
+    """Stop before any work when the output may not be written."""
+    if not out.rstrip(os.sep).endswith('.ufo'):
+        raise SystemExit('the output must be named .ufo: %s' % out)
+    if os.path.lexists(out):
+        if not overwrite:
+            raise SystemExit('%s is already there. Nothing was written. Give --overwrite to replace it.' % out)
+        if not is_ufo(out):
+            raise SystemExit('%s is not a UFO directory: it will not be replaced.' % out)
+
+
+def remove_ufo(path):
+    """Remove a UFO directory, and nothing that is not one."""
+    if not is_ufo(path):
+        raise SystemExit('refusing to remove %s: not a UFO directory' % path)
+    shutil.rmtree(path)
+
+
+def save_safely(ufo, out, overwrite=False):
+    """Write the source beside its place, check that it is complete, then swap it in.
+
+    The old source is moved aside first and removed last, so at no moment is there neither an old nor a new
+    one; when anything goes wrong before the swap, the old one is still where it was.
+    """
+    out = os.path.abspath(out.rstrip(os.sep))
+    check_output(out, overwrite)
+    parent, base = os.path.dirname(out), os.path.basename(out)
+    os.makedirs(parent, exist_ok=True)
+    stage = tempfile.mkdtemp(prefix='.' + base + '.staging-', dir=parent)
+    new_dir, old_dir = os.path.join(stage, 'new'), os.path.join(stage, 'old')
+    os.mkdir(new_dir); os.mkdir(old_dir)
+    new, old = os.path.join(new_dir, base), os.path.join(old_dir, base)
+    try:
+        ufo.save(new)
+        back = ufoLib2.Font.open(new)                 # complete: it opens again and holds every glyph
+        if sorted(back.keys()) != sorted(ufo.keys()):
+            raise SystemExit('the source written to %s is not complete; %s was left as it was' % (new, out))
+        check_output(out, overwrite)                  # again: something may have appeared there meanwhile
+        had_old = os.path.lexists(out)
+        if had_old:
+            os.rename(out, old)
+        try:
+            os.rename(new, out)
+        except BaseException:
+            if had_old:
+                os.rename(old, out)                   # put the old one back
+            raise
+        if had_old:
+            remove_ufo(old)
+    finally:
+        if os.path.lexists(new):
+            remove_ufo(new)                           # a staged source that never went in
+        for d in (new_dir, old_dir, stage):
+            if os.path.isdir(d) and not os.listdir(d):
+                os.rmdir(d)                           # only ever an empty directory of our own
+    return out
+
+
+def make(src, out, mode='full', keep=(), family=None, arrangement=None, style=None, identity=None, overwrite=False):
+    check_output(out, overwrite)
     font = TTFont(src)
-    rows = list(csv.DictReader(open(arrangement or os.path.join(ROOT, 'structure', 'glyphs.csv'), encoding='utf-8')))
-    names = {r['source_name']: r['name'] for r in rows}
-    kind = {r['source_name']: r['kind'] for r in rows}
+    with open(arrangement or os.path.join(ROOT, 'structure', 'glyphs.csv'), encoding='utf-8', newline='') as fh:
+        rows = list(csv.DictReader(fh))
+    glyph_of = find_glyphs(font, rows)                         # {readable name: the font's glyph}
+    names = {glyph_of[r['name']]: r['name'] for r in rows}     # {the font's glyph: readable name}
+    kind = {glyph_of[r['name']]: r['kind'] for r in rows}
     gs, hmtx, cmap = font.getGlyphSet(), font['hmtx'], font.getBestCmap()
     anchors, kerning = read_anchors(font, kind), read_kerning(font)
     real = lambda r: mode == 'full' or (mode == 'teaching' and r['name'] in keep)
     ufo = ufoLib2.Font()
     for r in rows:
-        s = r['source_name']
+        s = glyph_of[r['name']]
         g = ufo.newGlyph(r['name'])
         if r['unicode']:
             g.unicodes = [int(r['unicode'][2:], 16)]
@@ -142,7 +255,8 @@ def make(src, out, mode='full', keep=(), family=None, arrangement=None, style=No
     gdef = font['GDEF'].table.GlyphClassDef.classDefs if 'GDEF' in font and font['GDEF'].table.GlyphClassDef else {}
     cats = {1: 'base', 2: 'ligature', 3: 'mark', 4: 'component'}
     ufo.lib['public.openTypeCategories'] = {names[g]: cats[c] for g, c in gdef.items() if g in names and c in cats}
-    ufo.features.text = open(os.path.join(ROOT, 'features', 'thai.fea'), encoding='utf-8').read()
+    with open(os.path.join(ROOT, 'features', 'thai.fea'), encoding='utf-8') as fh:
+        ufo.features.text = fh.read()
     i, os2, hhea, name = ufo.info, font['OS/2'], font['hhea'], font['name']
     i.familyName = family or name.getDebugName(16) or name.getDebugName(1)
     i.styleName = style or name.getDebugName(17) or name.getDebugName(2)
@@ -153,6 +267,12 @@ def make(src, out, mode='full', keep=(), family=None, arrangement=None, style=No
     i.openTypeOS2WinAscent, i.openTypeOS2WinDescent = os2.usWinAscent, os2.usWinDescent
     i.openTypeHheaAscender, i.openTypeHheaDescender, i.openTypeHheaLineGap = hhea.ascent, hhea.descent, hhea.lineGap
     i.openTypeOS2WeightClass = os2.usWeightClass
+    # the settings a build would otherwise fill with defaults of its own: embedding (an empty list means no
+    # restriction; left out, a build writes "preview and print only"), which line measures Windows uses, the underline
+    i.openTypeOS2Type = [bit for bit in range(16) if os2.fsType >> bit & 1]
+    if os2.fsSelection & 0x80:
+        i.openTypeOS2Selection = [7]
+    i.postscriptUnderlinePosition, i.postscriptUnderlineThickness = font['post'].underlinePosition, font['post'].underlineThickness
     # whose it is and under which licence: carried over as the font read states them
     for field, nid in (('copyright', 0), ('trademark', 7), ('openTypeNameDesigner', 9), ('openTypeNameDesignerURL', 12),
                        ('openTypeNameLicense', 13), ('openTypeNameLicenseURL', 14)):
@@ -161,12 +281,11 @@ def make(src, out, mode='full', keep=(), family=None, arrangement=None, style=No
     rev = '%.3f' % font['head'].fontRevision
     i.versionMajor, i.versionMinor = int(rev.split('.')[0]), int(rev.split('.')[1])
     # ... unless the source is to state its own: an identity file gives the name records to use instead
-    for field, value in (json.load(open(identity, encoding='utf-8')) if identity else {}).items():
-        setattr(i, field, value)
-    if os.path.exists(out):
-        shutil.rmtree(out)
-    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-    ufo.save(out)
+    if identity:
+        with open(identity, encoding='utf-8') as fh:
+            for field, value in json.load(fh).items():
+                setattr(i, field, value)
+    save_safely(ufo, out, overwrite)
     return ufo
 
 
@@ -178,9 +297,13 @@ def main():
     ap.add_argument('--arrangement', help='the glyphs.csv to follow (default: structure/glyphs.csv)')
     ap.add_argument('--style', help='the style name, for example Light')
     ap.add_argument('--identity', help='a JSON file of name records for the source: copyright, licence, version')
+    ap.add_argument('--overwrite', action='store_true', help='replace OUT.ufo when it is already there (default: stop)')
     a = ap.parse_args()
-    keep = set(open(a.keep, encoding='utf-8').read().split()) if a.keep else set()
-    ufo = make(a.font, a.out, a.mode, keep, a.family, a.arrangement, a.style, a.identity)
+    keep = set()
+    if a.keep:
+        with open(a.keep, encoding='utf-8') as fh:
+            keep = set(fh.read().split())
+    ufo = make(a.font, a.out, a.mode, keep, a.family, a.arrangement, a.style, a.identity, a.overwrite)
     drawn = sum(1 for g in ufo if len(g.contours))
     print('%s  glyphs %d  with a drawing %d  composites %d  kerning pairs %d' % (a.out, len(ufo), drawn, sum(1 for g in ufo if g.components), len(ufo.kerning)))
 

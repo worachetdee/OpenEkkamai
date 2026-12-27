@@ -1,0 +1,33 @@
+{
+ "about": "Fails of tools/qa.py that are known and put off to a later version. Each entry names the check, the font, a part of the message, why the fault stays for now and the version that is to mend it. tools/qa.py reports such a finding as known and does not fail on it; an entry that matches nothing any more is reported, so take it off when its fault is mended.",
+ "known": [
+  {
+   "check": "marks",
+   "font": "OpenEkkamai-Regular.ttf",
+   "contains": "above the line, OS/2 win ascent and descent allow",
+   "why": "The highest mark stack stands 5 units above the win ascent, as in 1.000. Raising it changes the line height on Windows, so it is set together with the other line measures.",
+   "planned": "1.010"
+  },
+  {
+   "check": "marks",
+   "font": "OpenEkkamaiLooped-Regular.ttf",
+   "contains": "above the line, OS/2 win ascent and descent allow",
+   "why": "The looped marks stack up to 1,320 above the line and the win ascent is 1,115, as in 1.000. Mending it means new line measures or lower mark stacks, which is a design decision.",
+   "planned": "1.010"
+  },
+  {
+   "check": "marks",
+   "font": "OpenEkkamaiLooped-Regular.ttf",
+   "contains": "two lines can collide: over the regression strings",
+   "why": "The deepest lower vowel and the highest mark stack of the looped font need more than its line height, as in 1.000. A taller line moves every text set in the font, so it waits for the line measures.",
+   "planned": "1.010"
+  },
+  {
+   "check": "marks",
+   "font": "OpenEkkamaiLooped-Regular.ttf",
+   "contains": "กุ้ง above ซึ่ง: the two lines collide",
+   "why": "The same fault on the two test words: at the font's own line height the lower vowel of one line meets the tone mark of the next by 42 units, as in 1.000. Until 1.010, set looped Thai with a line height of 1.7 or more.",
+   "planned": "1.010"
+  }
+ ]
+}

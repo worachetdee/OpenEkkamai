@@ -96,6 +96,7 @@
       <string>Ucircumflex</string>
       <string>Udieresis</string>
       <string>Yacute</string>
+      <string>Imacron</string>
       <string>Scaron</string>
       <string>Ydieresis</string>
       <string>Zcaron</string>
@@ -125,6 +126,7 @@
       <string>ucircumflex</string>
       <string>udieresis</string>
       <string>yacute</string>
+      <string>imacron</string>
       <string>ydieresis</string>
       <string>scaron</string>
       <string>zcaron</string>
@@ -198,6 +200,7 @@
       <string>divide</string>
       <string>pi</string>
       <string>Euro</string>
+      <string>trademark</string>
       <string>minus</string>
       <string>radical</string>
       <string>infinity</string>
@@ -308,6 +311,13 @@
       <string>maiChattawa-thai.narrow</string>
       <string>thanthakhat-thai.narrow</string>
       <string>nikhahit-thai.narrow</string>
+      <string>maiHanakat-thai.back</string>
+      <string>maitaikhu-thai.back</string>
+      <string>maiTho-thai.back</string>
+      <string>maiTri-thai.back</string>
+      <string>maiChattawa-thai.back</string>
+      <string>thanthakhat-thai.back</string>
+      <string>nikhahit-thai.back</string>
       <string>saraU-thai.low</string>
       <string>saraUu-thai.low</string>
       <string>phinthu-thai.low</string>
@@ -333,6 +343,8 @@
       <key>H</key>
       <string>base</string>
       <key>I</key>
+      <string>base</string>
+      <key>Imacron</key>
       <string>base</string>
       <key>J</key>
       <string>base</string>
@@ -484,6 +496,8 @@
       <string>base</string>
       <key>i</key>
       <string>base</string>
+      <key>imacron</key>
+      <string>base</string>
       <key>infinity</key>
       <string>base</string>
       <key>j</key>
@@ -524,6 +538,8 @@
       <string>base</string>
       <key>maiChattawa-thai</key>
       <string>mark</string>
+      <key>maiChattawa-thai.back</key>
+      <string>mark</string>
       <key>maiChattawa-thai.narrow</key>
       <string>mark</string>
       <key>maiEk-thai</key>
@@ -532,17 +548,25 @@
       <string>mark</string>
       <key>maiHanakat-thai</key>
       <string>mark</string>
+      <key>maiHanakat-thai.back</key>
+      <string>mark</string>
       <key>maiHanakat-thai.narrow</key>
       <string>mark</string>
       <key>maiTho-thai</key>
+      <string>mark</string>
+      <key>maiTho-thai.back</key>
       <string>mark</string>
       <key>maiTho-thai.narrow</key>
       <string>mark</string>
       <key>maiTri-thai</key>
       <string>mark</string>
+      <key>maiTri-thai.back</key>
+      <string>mark</string>
       <key>maiTri-thai.narrow</key>
       <string>mark</string>
       <key>maitaikhu-thai</key>
+      <string>mark</string>
+      <key>maitaikhu-thai.back</key>
       <string>mark</string>
       <key>maitaikhu-thai.narrow</key>
       <string>mark</string>
@@ -563,6 +587,8 @@
       <key>nikhahit-thai</key>
       <string>mark</string>
       <key>nikhahit-thai.am</key>
+      <string>mark</string>
+      <key>nikhahit-thai.back</key>
       <string>mark</string>
       <key>nikhahit-thai.narrow</key>
       <string>mark</string>
@@ -720,6 +746,8 @@
       <string>base</string>
       <key>thanthakhat-thai</key>
       <string>mark</string>
+      <key>thanthakhat-thai.back</key>
+      <string>mark</string>
       <key>thanthakhat-thai.narrow</key>
       <string>mark</string>
       <key>thoNangmontho-thai</key>
@@ -745,6 +773,8 @@
       <key>toPatak-thai</key>
       <string>base</string>
       <key>toTao-thai</key>
+      <string>base</string>
+      <key>trademark</key>
       <string>base</string>
       <key>two</key>
       <string>base</string>
@@ -857,6 +887,8 @@
       <string>uni0E26</string>
       <key>maiChattawa-thai</key>
       <string>uni0E4B</string>
+      <key>maiChattawa-thai.back</key>
+      <string>uni0E4B.back</string>
       <key>maiChattawa-thai.narrow</key>
       <string>uni0E4B.narrow</string>
       <key>maiEk-thai</key>
@@ -865,18 +897,26 @@
       <string>uni0E48.narrow</string>
       <key>maiHanakat-thai</key>
       <string>uni0E31</string>
+      <key>maiHanakat-thai.back</key>
+      <string>uni0E31.back</string>
       <key>maiHanakat-thai.narrow</key>
       <string>uni0E31.narrow</string>
       <key>maiTho-thai</key>
       <string>uni0E49</string>
+      <key>maiTho-thai.back</key>
+      <string>uni0E49.back</string>
       <key>maiTho-thai.narrow</key>
       <string>uni0E49.narrow</string>
       <key>maiTri-thai</key>
       <string>uni0E4A</string>
+      <key>maiTri-thai.back</key>
+      <string>uni0E4A.back</string>
       <key>maiTri-thai.narrow</key>
       <string>uni0E4A.narrow</string>
       <key>maitaikhu-thai</key>
       <string>uni0E47</string>
+      <key>maitaikhu-thai.back</key>
+      <string>uni0E47.back</string>
       <key>maitaikhu-thai.narrow</key>
       <string>uni0E47.narrow</string>
       <key>maiyamok-thai</key>
@@ -889,6 +929,8 @@
       <string>uni0E4D</string>
       <key>nikhahit-thai.am</key>
       <string>uni0E4D.am</string>
+      <key>nikhahit-thai.back</key>
+      <string>uni0E4D.back</string>
       <key>nikhahit-thai.narrow</key>
       <string>uni0E4D.narrow</string>
       <key>nine-thai</key>
@@ -973,6 +1015,8 @@
       <string>uni0E2A</string>
       <key>thanthakhat-thai</key>
       <string>uni0E4C</string>
+      <key>thanthakhat-thai.back</key>
+      <string>uni0E4C.back</string>
       <key>thanthakhat-thai.narrow</key>
       <string>uni0E4C.narrow</string>
       <key>thoNangmontho-thai</key>
