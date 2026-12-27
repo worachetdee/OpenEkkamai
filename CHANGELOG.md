@@ -2,6 +2,16 @@
 
 Every change to the two fonts, the template and the tools, newest first.
 
+## After 1.001
+
+Not a release of the fonts: they are as in 1.001.
+
+- **The template restricted embedding.** `template/OpenEkkamai-Template.ufo` did not state its embedding
+  setting, so a font built from it said "preview and print only" (`OS/2.fsType` 4), the fault 1.001 corrected
+  in the two fonts and left in the template. The template now says "installable" (`openTypeOS2Type` is an empty
+  list). If you started a font from the template before this, add the same to your `fontinfo.plist`.
+  `tools/qa.py` now checks the font the template builds, and a test plants the fault.
+
 ## 1.001
 
 A corrective release. The design, the proportions and the strokes are as they were. What changed is listed

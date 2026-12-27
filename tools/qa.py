@@ -1064,6 +1064,8 @@ def check_template(ctx):
             yield label, FAIL, 'does not build with tools/build.py: %s' % wrong
             return
         t = Built(out)
+        if t.tt['OS/2'].fsType != 0:
+            yield label, FAIL, 'a font built from the template has OS/2.fsType %d: embedding is restricted. openTypeOS2Type has to be an empty list in the template' % t.tt['OS/2'].fsType
         drawn = [g for g in t.order if t.glyf[g].numberOfContours > 0]
         if drawn:
             yield label, FAIL, '%d glyph(s) have contours: %s' % (len(drawn), ' '.join(drawn[:20]))
