@@ -30,8 +30,9 @@ kerning: placement written by hand drifts from the drawings.
 
 **The same feature can correct typing.** OpenEkkamai shows เ typed twice as แ, and นะค่ะ as นะคะ. Such a rule
 changes what is shown and never the text, so say that wherever you describe it. It reads words, not shapes,
-which asks three things of it. Its exceptions: ชนะค่ะ, สถานะค่ะ and พยัญชนะค่ะ are right as typed, so the rule
-names what may stand before นะ and leaves those alone. A way out for the writer: a zero-width non-joiner
+which asks three things of it. Its exceptions: ชนะค่ะ, สถานะค่ะ and ยานพาหนะค่ะ are right as typed, so the rule
+names what may stand before นะ and leaves those alone. Take them from word lists and real text, never from
+memory: a list written from memory held 12 words where the dictionaries held 308. A way out for the writer: a zero-width non-joiner
 (U+200C) in the middle switches it off. And its words in the regression strings, the exceptions too: no
 generated sequence of consonant and marks holds a five-character word, so a check built on those cannot see
 the rule at all.

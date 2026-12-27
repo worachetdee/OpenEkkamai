@@ -117,10 +117,13 @@ Each line is a fault that was found in these fonts or tools, and what it taught.
 - **The names are part of the rules.** A glyph is `koKai-thai` in the source and `uni0E01` in the built font,
   and the feature code calls glyphs by their source names. A rename has to reach `structure/glyphs.csv`, the
   three lists in each UFO's `lib.plist`, the feature code and all three UFOs.
-- **A rule that reads words needs its exceptions, and a test that can see it.** นะค่ะ is a typing fault after
-  the particle นะ and right after ชนะ, สถานะ and พยัญชนะ, so the rule names the words it leaves alone. And no
-  made-up sequence holds those five characters: `tools/compare.py` did not notice the rule removed until it
-  shaped the words of `tests/thai-regression.txt` too. Put every exception there as a word.
+- **A rule that reads words needs a dictionary, and a test that can see it.** นะค่ะ is a typing fault after
+  the particle นะ and right after ชนะ, ยานพาหนะ and แจ้งวัฒนะ. The first list of words to leave alone was
+  written from memory and held 12; the word lists held 308, and 210 of them would have lost their ่. So the
+  endings in the rule were found from word lists and from real text, and `tools/qa.py` (check `typing`)
+  holds the words and the phrases. Add a word to `tests/na-kha-keep.txt` before you add its ending to the
+  rule. And no made-up sequence holds those five characters: `tools/compare.py` did not notice the rule
+  removed until it shaped the words of `tests/thai-regression.txt` too.
 - **A font cut down to some characters must keep U+0E4D.** Shapers take ำ apart into ํ and า before the font's
   own rules run. A subset that holds ำ and not ํ shows a box.
 

@@ -109,7 +109,7 @@ holds two เ in a row, so this rule has no exception. What is drawn is the font
 and kerning as a typed แ. Of three เ in a row the first two become the แ. The rule stands first in the
 feature, so every rule after it meets the แ.
 
-### 8. นะค่ะ is shown as นะคะ
+### 8. นะ‌ค่ะ is shown as นะคะ
 
 | Typed | Drawn |
 |---|---|
@@ -119,22 +119,57 @@ feature, so every rule after it meets the แ.
 After the particle นะ the polite word is คะ, without a tone mark; ค่ะ ends a plain statement. The rule takes
 the ่ off the ค when น ะ stand before it and ะ after it.
 
-A word that only ends in the letters นะ keeps the ค่ะ after it, because there the ่ is right: ทีมเราชนะค่ะ.
-The mark stays where one of these stands before the นะ:
+But many words only end in the letters นะ, and after those the ่ is right: ทีมเราชนะค่ะ, บ้านอยู่แจ้งวัฒนะค่ะ,
+เป็นยานพาหนะค่ะ. A font cannot know words. It can read the letters before the นะ, and they tell the two apart
+almost always.
 
-| Before นะ | The words it is for |
+**The pattern.** The particle starts after a finished word. In 19,006 uses of the particle in real text
+(นะคะ, นะครับ and their kin, in reviews and social posts), what stands before it is a vowel, a tone mark, ๆ or
+์ in a third of them, a space in 1 of 20, and otherwise a letter a Thai word usually ends on: ย น ง ว ก ด ม
+บ ร alone make up more than half of all uses. The words that end in นะ are another kind. Nearly all are Pali and Sanskrit, and
+before their นะ stands what the particle almost never follows:
+
+| Before นะ | Why it is a word | Words |
+|---|---|---|
+| เ แ โ | The vowel is written before the น: one syllable, not a particle | แนะ ชี้แนะ เสนอแนะ |
+| ช ห ฒ ธ ฑ ฆ | Thai words do not end on these letters, or hardly ever | ชนะ พยัญชนะ ภาชนะ พาหนะ ยานพาหนะ วัฒนะ ธนะ |
+| Two letters of a Pali or Sanskrit stem | รรถ รรศ ญจ ัศ ัต ีว ายต and others | สมรรถนะ ทรรศนะ ทัศนะ รัตนะ ปฏิชีวนะ อายตนะ |
+| The end of a known word | The rest, each by its last letters | สถานะ ฐานะ หายนะ อาสนะ เสนาสนะ วจนะ ความมานะ มุมานะ |
+
+The rule is this table as a list of 115 endings in `features/thai.fea`, and the first that fits decides.
+Four common words that end like one of them are named first, so that the particle after them is still
+corrected: ตรวจ, สำรวจ and ตำรวจ (they end like วจนะ), พุธ and โกรธ (they end on ธ).
+
+**How the list was found.** Every word that ends in นะ was taken from four word lists (the Royal Institute
+list, the Thai word list and the Volubilis list as PyThaiNLP holds them, and the LibreOffice Thai
+dictionary): 308 words, without the entries that are a word and the particle. For each, the shortest ending
+was taken that the particle does not follow in real text. An ending was only taken when what it protects
+weighs more than what it costs: a wrong correction was counted three times as heavy as a missed one, and no
+single ending may cost more than 0.15 % of the corrections. The list was then read through by hand.
+
+**What it comes to.** Counted on the same lists and texts:
+
+| | |
 |---|---|
-| ช | ชนะ ภาชนะ โภชนะ พยัญชนะ |
-| แ | แนะ ชี้แนะ |
-| ถา ฐา | สถานะ ฐานะ |
-| ีว | ปฏิชีวนะ |
-| ัศ ัต | ทัศนะ รัตนะ |
-| ฒ | วัฒนะ |
+| Uses of the particle that would be corrected | 18,997 of 19,006 (99.95 %) |
+| Dictionary words that keep their ค่ะ | 279 of 308 |
+| Family and given names ending in นะ that keep it (not used to make the list) | 48 of 66 |
 
-Two limits follow from this. A word that ends in ช, followed by a mistyped นะค่ะ, keeps the fault (พืชนะค่ะ).
-And a word the list does not hold loses a ่ it should keep: มานะค่ะ said of someone called มานะ cannot be told
-from มานะค่ะ typed for มานะคะ. Nothing else is touched: น่ะค่ะ, นะค่า, นะ ค่ะ with a space, and ค่ะ on its own
-stay as typed.
+**The limits.** They are of two kinds, and both come from Thai itself, where a letter row can be read two ways.
+
+- A word that is also a common word followed by the particle is corrected: มานะค่ะ is taken for มา and นะคะ,
+  so มานะ on its own, the name included, loses its ่. Its compounds keep it (ความมานะ, มุมานะ). The same
+  holds for 28 more dictionary words, nearly all of them rare (หานะ, อานะ, สานะ, เลนะ, แกนะ and others).
+- A name that ends in a vowel and นะ cannot be told from a word and the particle. Japanese names are the
+  usual case: ฮานะค่ะ, ยูนะค่ะ, รินะค่ะ lose the ่. ฮิรางานะ and คาตาคานะ are in the list.
+- The other way round, the particle after a word that ends like a protected one stays as typed: หายนะค่ะ
+  typed for หาย and นะคะ, or a word on ช followed by a mistyped นะค่ะ.
+
+Nothing else is touched: น่ะค่ะ, นะค่า, นะ ค่ะ with a space, and ค่ะ on its own stay as typed.
+
+**The check.** `tests/na-kha-keep.txt` holds 210 of the words, and `tests/na-kha-correct.txt` 59 phrases with
+the particle. `tools/qa.py` (check `typing`) fails when a word loses its ่ or a phrase keeps it. To add a
+word, add it to the first file, run the check, and if it fails add the word's last letters to the rule.
 
 ### To show the text as typed
 
@@ -178,7 +213,7 @@ whole one.
 
 For the two typing corrections: the first three are shown corrected, the last two keep the ่ that was typed.
 
-    เเม่ นะค่ะ ขอบคุณนะค่ะ ชนะค่ะ สถานะค่ะ
+    เเม่ นะค่ะ ขอบคุณนะค่ะ ชนะค่ะ ยานพาหนะค่ะ
 
 Set them at every weight and width you make. Then prove the test can fail: put a wide mark over ป on purpose
 and see that you notice.

@@ -81,7 +81,7 @@ This holds with the pinned packages. `tools/qa.py` runs both checks by itself (i
 
 `tools/qa.py` runs checks that do not lean on the original fonts: the characters against
 `structure/glyphs.csv`, empty glyphs, composites, outlines, Thai marks that touch, the line measures, the
-licence and the names, the one feature code, the build, the template. `python tools/qa.py --help` lists them.
+two typing corrections, the licence and the names, the one feature code, the build, the template. `python tools/qa.py --help` lists them.
 Every finding is a `fail`, a `warn` or an `info`; the exit status is 1 when there is a `fail`. Useful options:
 
     python tools/qa.py --only marks licence        # these checks only
