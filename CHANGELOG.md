@@ -11,6 +11,12 @@ Not a release of the fonts: they are as in 1.001.
   in the two fonts and left in the template. The template now says "installable" (`openTypeOS2Type` is an empty
   list). If you started a font from the template before this, add the same to your `fontinfo.plist`.
   `tools/qa.py` now checks the font the template builds, and a test plants the fault.
+- **A brief for AI agents**, new: `AGENTS.md` (what is here, the rules that always hold, how to check a change,
+  what was learned making 1.000 and 1.001) and `docs/working-with-an-agent.md` (what an agent is good for here
+  and prompts to start from). `CLAUDE.md` points Claude Code to the brief.
+- **A skill for AI agents**, new in `.claude/skills/thai-latin-type-design/`: what was learned about designing
+  Thai and Latin together, in seven reference pages (Thai letters, marks and shaping, Latin beside Thai, weight
+  and width, measuring, checking, working with the designer).
 - **Guides for font editors**, new in `docs/editors/`: FontLab, Glyphs, FontForge and RoboFont, and which files
   of the source an editor has to leave alone. The FontForge page rests on a trial with FontForge itself, run by script; the three
   others are written from the editors' own manuals and are not yet tried.

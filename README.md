@@ -56,6 +56,8 @@ rule switched off and on, and all 317 glyphs with their names, anchors and the o
 | `docs/thai-shaping.md` | The six rules shown on real words |
 | `docs/first-letters.md` | A first walk: five drawings in the template, built into a font that sets one Thai word |
 | `docs/editors/` | Working in a font editor: FontLab, Glyphs, FontForge and RoboFont, and what each has to leave alone in the source |
+| `AGENTS.md`, `docs/working-with-an-agent.md` | For work with an AI agent: the brief an agent reads (rules, checks, what was learned), and prompts to start from |
+| `.claude/skills/thai-latin-type-design/` | A skill for AI agents: what was learned about designing Thai and Latin together, by topic |
 | `docs/design-process.md` | The design process: what to decide before drawing, what was hard, what to check |
 | `docs/building.md` | Building and checking: the pinned environment, the commands, the release archive |
 | `docs/fontbakery.md` | Every FontBakery finding, and what it is |
