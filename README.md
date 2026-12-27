@@ -99,6 +99,9 @@ A gap in the arrangement, a shaping case the five rules miss, a clearer way to e
 a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) says what is wanted and how to check a change. If you made a
 font from this, tell us in an issue.
 
+[ROADMAP.md](ROADMAP.md) says where the project is meant to grow: pinyin first, then Japanese kana, and a small
+start on kanji.
+
 ## Licence
 
 - **The two fonts and their sources** (`fonts/`, `sources/`): SIL Open Font License 1.1, in `OFL.txt`.
