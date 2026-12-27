@@ -14,6 +14,7 @@ import tempfile
 import unittest
 import zipfile
 
+import ufoLib2
 from fontTools.ttLib import TTFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -217,6 +218,17 @@ class Qa(WithBuild):
         def restrict(f):
             f['OS/2'].fsType = 4
         self.assertTrue(any('fsType is 4' in m for m in self.findings(restrict, ['licence'])))
+
+    def test_a_template_that_restricts_embedding_fails(self):
+        copy = os.path.join(tempfile.mkdtemp(dir=self.tmp), 'OpenEkkamai-Template.ufo')
+        shutil.copytree(os.path.join(ROOT, 'template', 'OpenEkkamai-Template.ufo'), copy)
+        f = ufoLib2.Font.open(copy)
+        f.info.openTypeOS2Type = None      # not set: a build then says "preview and print" (fsType 4)
+        f.save()
+        ctx = qa.Context(ROOT)
+        ctx.template = copy
+        found, _ = qa.run(ctx, ['template'])
+        self.assertTrue(any('fsType 4' in m['message'] for m in found if m['severity'] == qa.FAIL))
 
     def test_an_emptied_glyph_fails(self):
         def empty(f):
