@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="maiHanakat-thai" format="2">
+  <unicode hex="0E31"/>
+  <anchor x="0" y="0" name="_top"/>
+  <anchor x="0" y="229" name="tone"/>
+  <outline>
+    <contour>
+      <point x="60" y="764" type="line"/>
+      <point x="-162" y="764" type="line"/>
+      <point x="-184" y="764"/>
+      <point x="-203" y="786"/>
+      <point x="-209" y="819"/>
+      <point x="-207" y="855"/>
+      <point x="-207" y="869" type="qcurve"/>
+      <point x="-261" y="869" type="line"/>
+      <point x="-261" y="809" type="line"/>
+      <point x="-261" y="788"/>
+      <point x="-246" y="752"/>
+      <point x="-219" y="725"/>
+      <point x="-183" y="710"/>
+      <point x="-162" y="710" type="qcurve"/>
+      <point x="60" y="710" type="line"/>
+    </contour>
+  </outline>
+</glyph>

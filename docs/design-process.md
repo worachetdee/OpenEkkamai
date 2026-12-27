@@ -79,7 +79,7 @@ and changes the letters: the designer drew the looped consonants himself, at the
 wall is drawn a little thinner than the stroke, 48, so the loop stays open. The Latin beside it is the same
 Latin with slabs.
 
-Because the structure is shared, the two Thai styles can be compared glyph for glyph.
+Because the structure is shared, the two Thai styles can be compared glyph for glyph in `sources/`.
 
 ## 6. What was hard
 

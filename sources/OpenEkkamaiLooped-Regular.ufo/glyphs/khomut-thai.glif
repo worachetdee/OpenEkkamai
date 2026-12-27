@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="khomut-thai" format="2">
+  <advance width="660"/>
+  <unicode hex="0E5B"/>
+  <anchor x="660" y="0" name="top"/>
+  <anchor x="660" y="0" name="bottom"/>
+  <outline>
+  </outline>
+</glyph>

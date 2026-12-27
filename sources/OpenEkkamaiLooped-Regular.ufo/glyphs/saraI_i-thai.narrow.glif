@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="saraIi-thai.narrow" format="2">
+  <anchor x="0" y="0" name="_top"/>
+  <anchor x="-10" y="295" name="tone"/>
+  <outline>
+    <contour>
+      <point x="-598" y="665" type="line"/>
+      <point x="-604" y="675"/>
+      <point x="-616" y="695"/>
+      <point x="-622" y="705" type="qcurve"/>
+      <point x="-615" y="719"/>
+      <point x="-599" y="744"/>
+      <point x="-591" y="755" type="qcurve"/>
+      <point x="-572" y="778"/>
+      <point x="-527" y="808"/>
+      <point x="-477" y="825"/>
+      <point x="-423" y="833"/>
+      <point x="-396" y="833" type="qcurve"/>
+      <point x="-365" y="833"/>
+      <point x="-304" y="823"/>
+      <point x="-248" y="799"/>
+      <point x="-224" y="779" type="qcurve"/>
+      <point x="-224" y="895" type="line"/>
+      <point x="-170" y="895" type="line"/>
+      <point x="-170" y="705" type="line"/>
+      <point x="-170" y="704"/>
+      <point x="-171" y="702"/>
+      <point x="-172" y="701" type="qcurve"/>
+      <point x="-174" y="698"/>
+      <point x="-178" y="691"/>
+      <point x="-180" y="688" type="qcurve"/>
+      <point x="-194" y="665" type="line"/>
+    </contour>
+    <contour>
+      <point x="-271" y="747" type="qcurve"/>
+      <point x="-288" y="760"/>
+      <point x="-330" y="774"/>
+      <point x="-374" y="779"/>
+      <point x="-396" y="779" type="qcurve"/>
+      <point x="-428" y="779"/>
+      <point x="-491" y="766"/>
+      <point x="-518" y="749" type="qcurve"/>
+      <point x="-523" y="746"/>
+      <point x="-535" y="737"/>
+      <point x="-537" y="730" type="qcurve"/>
+      <point x="-538" y="728"/>
+      <point x="-540" y="722"/>
+      <point x="-541" y="719" type="qcurve"/>
+      <point x="-250" y="719" type="line"/>
+      <point x="-251" y="721"/>
+      <point x="-253" y="725"/>
+      <point x="-255" y="729"/>
+      <point x="-256" y="731" type="qcurve"/>
+      <point x="-257" y="734"/>
+      <point x="-262" y="740"/>
+      <point x="-268" y="745"/>
+    </contour>
+  </outline>
+</glyph>

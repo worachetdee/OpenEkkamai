@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="maiyamok-thai" format="2">
+  <advance width="433"/>
+  <unicode hex="0E46"/>
+  <anchor x="433" y="0" name="top"/>
+  <anchor x="433" y="0" name="bottom"/>
+  <outline>
+    <contour>
+      <point x="233" y="600" type="qcurve"/>
+      <point x="185" y="542" type="line"/>
+      <point x="135" y="600" type="line"/>
+      <point x="104" y="600"/>
+      <point x="61" y="576"/>
+      <point x="34" y="537"/>
+      <point x="21" y="486"/>
+      <point x="21" y="459" type="qcurve"/>
+      <point x="21" y="447"/>
+      <point x="23" y="423"/>
+      <point x="25" y="411" type="qcurve"/>
+      <point x="79" y="420" type="line"/>
+      <point x="76" y="431"/>
+      <point x="75" y="460"/>
+      <point x="75" y="471" type="qcurve"/>
+      <point x="75" y="481"/>
+      <point x="78" y="506"/>
+      <point x="87" y="528"/>
+      <point x="102" y="545"/>
+      <point x="114" y="547" type="qcurve"/>
+      <point x="185" y="476" type="line"/>
+      <point x="254" y="545" type="line"/>
+      <point x="268" y="542"/>
+      <point x="286" y="522"/>
+      <point x="296" y="497"/>
+      <point x="299" y="468"/>
+      <point x="299" y="456" type="qcurve"/>
+      <point x="299" y="-180" type="line"/>
+      <point x="353" y="-180" type="line"/>
+      <point x="353" y="458" type="line"/>
+      <point x="353" y="485"/>
+      <point x="338" y="537"/>
+      <point x="308" y="576"/>
+      <point x="263" y="600"/>
+    </contour>
+  </outline>
+</glyph>

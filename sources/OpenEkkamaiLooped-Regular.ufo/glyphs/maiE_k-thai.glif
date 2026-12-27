@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="maiEk-thai" format="2">
+  <unicode hex="0E48"/>
+  <anchor x="0" y="0" name="_top"/>
+  <anchor x="15" y="0" name="_tone"/>
+  <outline>
+    <contour>
+      <point x="-84" y="665" type="line"/>
+      <point x="-138" y="665" type="line"/>
+      <point x="-138" y="835" type="line"/>
+      <point x="-84" y="835" type="line"/>
+    </contour>
+  </outline>
+</glyph>

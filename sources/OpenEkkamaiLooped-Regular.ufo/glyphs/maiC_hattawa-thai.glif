@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="maiChattawa-thai" format="2">
+  <unicode hex="0E4B"/>
+  <anchor x="0" y="0" name="_top"/>
+  <anchor x="-1" y="0" name="_tone"/>
+  <outline>
+    <contour>
+      <point x="-124" y="665" type="line"/>
+      <point x="-124" y="723" type="line"/>
+      <point x="-182" y="723" type="line"/>
+      <point x="-182" y="777" type="line"/>
+      <point x="-124" y="777" type="line"/>
+      <point x="-124" y="835" type="line"/>
+      <point x="-70" y="835" type="line"/>
+      <point x="-70" y="777" type="line"/>
+      <point x="-12" y="777" type="line"/>
+      <point x="-12" y="723" type="line"/>
+      <point x="-70" y="723" type="line"/>
+      <point x="-70" y="665" type="line"/>
+    </contour>
+  </outline>
+</glyph>

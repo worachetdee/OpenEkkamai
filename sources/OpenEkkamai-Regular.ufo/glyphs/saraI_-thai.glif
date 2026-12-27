@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="saraI-thai" format="2">
+  <unicode hex="0E34"/>
+  <anchor x="0" y="0" name="_top"/>
+  <anchor x="0" y="229" name="tone"/>
+  <outline>
+    <contour>
+      <point x="-476" y="710" type="line"/>
+      <point x="-80" y="710" type="line"/>
+      <point x="-80" y="764" type="line"/>
+      <point x="-476" y="764" type="line"/>
+    </contour>
+  </outline>
+</glyph>

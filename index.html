@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en" data-style="loopless">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenEkkamai</title>
+<style>
+  @font-face { font-family: "OpenEkkamai"; src: url("fonts/OpenEkkamai-Regular.ttf") format("truetype"); font-weight: 400; font-display: block; }
+  @font-face { font-family: "OpenEkkamai Looped"; src: url("fonts/OpenEkkamaiLooped-Regular.ttf") format("truetype"); font-weight: 400; font-display: block; }
+
+  :root {
+    --paper: #faf9f6; --wash: #f2efe7; --line: #e0dbcd; --ink: #2a2925; --soft: #716f66; --gold: #9c7a2a;
+    --loopless: "OpenEkkamai", system-ui, sans-serif;
+    --looped: "OpenEkkamai Looped", system-ui, sans-serif;
+    --face: var(--loopless);
+  }
+  html[data-style="looped"] { --face: var(--looped); }
+  html { font-synthesis: none; scroll-behavior: smooth; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.65 var(--face); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3, p { margin: 0; font-weight: 400; }
+  a { color: inherit; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+  .loopless { font-family: var(--loopless); }
+  .looped { font-family: var(--looped); }
+  .soft { color: var(--soft); }
+
+  /* ---- top bar */
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
+  .brand { font-size: 22px; letter-spacing: .01em; }
+  .switch { display: inline-flex; border: 1px solid var(--ink); border-radius: 999px; padding: 3px; }
+  .switch button { font: inherit; font-size: 15px; line-height: 1.3; color: var(--ink); background: none; border: 0; border-radius: 999px;
+                   padding: 6px 16px; cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .switch button:focus-visible, .cell:focus-visible, .chips a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  /* ---- sections */
+  section { padding: 72px 0 0; }
+  .eyebrow { color: var(--gold); font-size: 15px; letter-spacing: .04em; }
+  h2 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.2; margin: 6px 0 12px; }
+  .lead { max-width: 62ch; color: var(--soft); }
+
+  /* ---- hero */
+  .hero { padding-top: 56px; }
+  .hero h1 { font-size: clamp(44px, 8.6vw, 108px); line-height: 1.32; margin-top: 10px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 40px; border-top: 1px solid var(--line); }
+  .pair > div { padding: 22px 28px 26px 0; min-width: 0; overflow: hidden; }
+  .pair > div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+  .tag { display: block; color: var(--gold); font-size: 14px; letter-spacing: .04em; margin-bottom: 4px; }
+  .big { font-size: clamp(22px, 3.6vw, 44px); line-height: 1.5; white-space: nowrap; }
+
+  /* ---- tester */
+  .controls { display: flex; align-items: center; gap: 14px; margin: 22px 0 10px; color: var(--soft); font-size: 15px; }
+  input[type="range"] { accent-color: var(--ink); width: min(280px, 50vw); }
+  .tester { min-height: 2.4em; padding: 18px 22px; background: var(--wash); border-radius: 14px; font-size: 64px; line-height: 1.6;
+            outline: none; overflow-wrap: anywhere; }
+  .tester:focus-visible { box-shadow: 0 0 0 2px var(--gold); }
+
+  /* ---- rules */
+  .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 18px; margin-top: 30px; }
+  .rule { border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 18px; background: #fff; display: flex; flex-direction: column; }
+  .rule h3 { font-size: 23px; line-height: 1.3; }
+  .rule p { color: var(--soft); font-size: 15.5px; margin: 6px 0 14px; flex: 1; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .shot { background: var(--wash); border-radius: 12px; padding: 8px 8px 10px; text-align: center; }
+  .shot svg { display: block; width: 100%; height: 170px; }
+  .shot span { font-size: 13.5px; color: var(--soft); }
+  .names { margin-top: 12px; min-height: 3em; font-size: 13.5px; line-height: 1.5; color: var(--soft); overflow-wrap: anywhere; }
+  .names b { font-weight: 400; color: var(--gold); }
+  .ink { fill: var(--ink); }
+  .swap { fill: var(--gold); }
+
+  /* ---- arrangement */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 8px; }
+  .chips a { font-size: 14px; line-height: 1.3; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; background: #fff; }
+  .chips a i { font-style: normal; color: var(--soft); margin-left: 6px; }
+  .browser { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; }
+  #groups { padding-bottom: 150px; }   /* room for the panel beside the last group */
+  .group { padding-top: 34px; scroll-margin-top: 70px; }
+  .group h3 { font-size: 24px; }
+  .group h3 i { font-style: normal; color: var(--soft); font-size: 16px; margin-left: 8px; }
+  .group p { color: var(--soft); font-size: 15px; margin-bottom: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+  .cell { font: inherit; color: inherit; text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 4px 4px 7px;
+          cursor: pointer; min-width: 0; }
+  .cell svg { display: block; width: 100%; height: 74px; }
+  .cell span { display: block; font-size: 10.5px; line-height: 1.25; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cell[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .cell.empty svg { opacity: .35; }
+  .detail { position: sticky; top: 78px; border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: 14px 18px 18px; }
+  .detail svg { display: block; width: 100%; height: 310px; background: var(--wash); border-radius: 12px; }
+  .detail h3 { font-size: 24px; line-height: 1.25; margin-top: 12px; overflow-wrap: anywhere; }
+  .detail dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; margin: 10px 0 0; font-size: 14.5px; }
+  .detail dt { color: var(--soft); }
+  .detail dd { margin: 0; overflow-wrap: anywhere; }
+  .detail .note { margin-top: 10px; font-size: 14.5px; color: var(--soft); }
+  .legend { display: flex; gap: 16px; margin-top: 8px; font-size: 13.5px; color: var(--soft); }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .guide { stroke: #cfc8b6; stroke-width: 2; }
+  .guide-text { fill: #8d8676; font-size: 44px; font-family: var(--loopless); }
+  .other { fill: none; stroke: var(--gold); stroke-width: 6; }
+  .anchor { stroke: var(--gold); stroke-width: 5; }
+  .anchor-text { fill: var(--gold); font-size: 44px; font-family: var(--loopless); }
+
+  footer { margin-top: 90px; padding: 30px 0 60px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
+
+  @media (max-width: 900px) {
+    .pair { grid-template-columns: 1fr; }
+    .pair > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+    .browser { grid-template-columns: minmax(0, 1fr); }
+    #groups { padding-bottom: 0; }
+    .detail { position: sticky; top: 62px; z-index: 3; order: -1; padding: 10px 14px 12px; box-shadow: 0 8px 22px rgba(42, 41, 37, .08); }
+    .detail svg { height: 170px; }
+    .detail dl, .detail .note { display: none; }
+    .detail h3 { font-size: 19px; margin-top: 8px; }
+    .tester { font-size: 44px; }
+    .group { scroll-margin-top: 330px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="wrap">
+    <span class="brand">OpenEkkamai</span>
+    <div class="switch" role="group" aria-label="Thai style">
+      <button type="button" data-style="loopless" aria-pressed="true">Loopless</button>
+      <button type="button" data-style="looped" aria-pressed="false">Looped</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">A starting structure for Thai + Latin type</p>
+    <h1>อักษรไทย<br>and Latin, as one</h1>
+    <div class="pair">
+      <div>
+        <span class="tag">Loopless</span>
+        <p class="big loopless">กรุงเทพมหานคร<br>น้ำใส ปั้นฝัน ผู้ใหญ่<br>Bangkok, Krung Thep<br>0123456789 ๐๑๒๓๔๕</p>
+      </div>
+      <div>
+        <span class="tag">Looped</span>
+        <p class="big looped">กรุงเทพมหานคร<br>น้ำใส ปั้นฝัน ผู้ใหญ่<br>Bangkok, Krung Thep<br>0123456789 ๐๑๒๓๔๕</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="try">
+    <p class="eyebrow">Try it</p>
+    <h2>Type anything</h2>
+    <p class="lead">One weight, two Thai styles. The switch at the top changes this whole page from loopless to looped.</p>
+    <div class="controls">
+      <label for="size">Size</label>
+      <input id="size" type="range" min="20" max="180" value="64">
+      <span id="size-out">64 px</span>
+    </div>
+    <div id="tester" class="tester" contenteditable="true" spellcheck="false" aria-label="Text to try">ผู้ใหญ่ปั้นน้ำเป็นตัว Hamburgefonts</div>
+  </section>
+
+  <section id="rules">
+    <p class="eyebrow">Shaping</p>
+    <h2>What the font does before you see it</h2>
+    <p class="lead">A Thai font does not show exactly what is typed. Each card draws one word twice: with the rule switched off, and as the font sets it. The glyphs the rule changed are in gold.</p>
+    <div id="rule-list" class="rules"></div>
+  </section>
+
+  <section id="glyphs">
+    <p class="eyebrow">The arrangement</p>
+    <h2>307 glyphs in 18 groups</h2>
+    <p class="lead">Both fonts hold the same glyphs, in the same order, under the same names. Pick one to see it large, with the other style drawn over it.</p>
+    <nav id="chips" class="chips" aria-label="Groups"></nav>
+    <div class="browser">
+      <div id="groups"></div>
+      <aside id="detail" class="detail" aria-live="polite"></aside>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    OpenEkkamai is one weight of <a href="https://ekkamai.design">Ekkamai Vibe</a> by Worachet Deeyai, with loopless and with looped Thai.
+    The fonts and their sources are under the SIL Open Font License.
+  </div>
+</footer>
+
+<script src="demo/data.js"></script>
+<script>
+(function () {
+  var D = window.OPEN_EKKAMAI, root = document.documentElement;
+  var M = D.metrics, TOP = M.ascent + 30, BOTTOM = -M.descent + 30;
+  var state = { style: 'loopless', glyph: 'koKai-thai' };
+  var byName = {};
+  D.glyphs.forEach(function (g) { byName[g.n] = g; });
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var other = function () { return state.style === 'loopless' ? 'looped' : 'loopless'; };
+  var label = function (s) { return s === 'loopless' ? 'Loopless' : 'Looped'; };
+
+  // ---- a shaped word as a drawing; the glyphs at the listed places are drawn in gold
+  function runSvg(run, gold, x0, width) {
+    var glyphs = D.styles[state.style].glyphs;
+    var parts = run.g.map(function (g, i) {
+      return '<path class="' + (gold.indexOf(i) >= 0 ? 'swap' : 'ink') + '" transform="translate(' + g[1] + ' ' + (-g[2]) + ') scale(1 -1)" d="' + glyphs[g[0]].d + '"/>';
+    });
+    return '<svg viewBox="' + x0 + ' ' + (-TOP) + ' ' + width + ' ' + (TOP + BOTTOM) + '" role="img">' + parts.join('') + '</svg>';
+  }
+
+  function drawRules() {
+    document.getElementById('rule-list').innerHTML = D.rules.map(function (r) {
+      var off = r.runs[state.style].off, on = r.runs[state.style].on;
+      var changed = [];
+      on.g.forEach(function (g, i) { var o = off.g[i]; if (!o || o[0] !== g[0] || o[1] !== g[1] || o[2] !== g[2]) changed.push(i); });
+      var width = Math.max(off.w, on.w) + 240;
+      var names = on.g.map(function (g, i) { return changed.indexOf(i) >= 0 ? '<b>' + esc(g[0]) + '</b>' : esc(g[0]); }).join(' · ');
+      return '<article class="rule"><h3>' + esc(r.title) + '</h3><p>' + esc(r.text) + '</p>' +
+        '<div class="shots"><div class="shot">' + runSvg(off, [], -120, width) + '<span>Rule off</span></div>' +
+        '<div class="shot">' + runSvg(on, changed, -120, width) + '<span>As the font sets it</span></div></div>' +
+        '<div class="names">' + names + '</div></article>';
+    }).join('');
+  }
+
+  // ---- one glyph in a cell: the same scale in every cell, the drawing centred
+  function cellSvg(name) {
+    var g = D.styles[state.style].glyphs[name], b = g.b || [0, 0, g.w, 0];
+    var cx = (b[0] + b[2]) / 2, width = 1500;
+    return '<svg viewBox="' + (cx - width / 2) + ' ' + (-TOP) + ' ' + width + ' ' + (TOP + BOTTOM) + '" aria-hidden="true">' +
+      '<path class="ink" transform="scale(1 -1)" d="' + g.d + '"/></svg>';
+  }
+
+  function drawGroups() {
+    document.getElementById('chips').innerHTML = D.groups.map(function (g) {
+      return '<a href="#group-' + g[0] + '">' + esc(g[0]) + '<i>' + g[2] + '</i></a>';
+    }).join('');
+    document.getElementById('groups').innerHTML = D.groups.map(function (grp) {
+      var cells = D.glyphs.filter(function (g) { return g.g === grp[0]; }).map(function (g) {
+        var empty = !D.styles[state.style].glyphs[g.n].d;
+        return '<button type="button" class="cell' + (empty ? ' empty' : '') + '" data-glyph="' + esc(g.n) + '" aria-pressed="' + (g.n === state.glyph) + '" title="' + esc(g.n) + '">' +
+          cellSvg(g.n) + '<span>' + esc(g.n.replace('-thai', '')) + '</span><span>' + (g.u ? esc(g.u) : 'no code point') + '</span></button>';
+      }).join('');
+      return '<div class="group" id="group-' + grp[0] + '"><h3>' + esc(grp[0]) + '<i>' + grp[2] + '</i></h3><p>' + esc(grp[1]) + '</p><div class="grid">' + cells + '</div></div>';
+    }).join('');
+  }
+
+  // ---- the chosen glyph, large: this style filled, the other style as an outline, the lines and the anchors
+  function drawDetail() {
+    var g = byName[state.glyph], a = D.styles[state.style].glyphs[g.n], o = D.styles[other()].glyphs[g.n];
+    var xs = [0, a.w, o.w], ys = [-260, M.cap + 150];
+    [a, o].forEach(function (q) { if (q.b) { xs.push(q.b[0], q.b[2]); ys.push(q.b[1] - 110, q.b[3] + 110); } });
+    var yLow = Math.min.apply(null, ys), yHigh = Math.max.apply(null, ys);
+    // as wide as it is tall at least, so a narrow letter is not blown up
+    var x0 = Math.min.apply(null, xs) - 300, x1 = Math.max.apply(null, xs) + 260, need = (yHigh - yLow) * 1.05 - (x1 - x0);
+    if (need > 0) { x0 -= need / 2; x1 += need / 2; }
+    var lines = [['baseline', 0], ['x-height', M.x], ['Thai body', M.thai], ['capitals', M.cap]].map(function (l) {
+      return '<line class="guide" x1="' + x0 + '" x2="' + x1 + '" y1="' + (-l[1]) + '" y2="' + (-l[1]) + '"/>' +
+        '<text class="guide-text" x="' + (x0 + 18) + '" y="' + (-l[1] - 12) + '">' + l[0] + '</text>';
+    }).join('');
+    var sides = [0, a.w].map(function (x) { return '<line class="guide" x1="' + x + '" x2="' + x + '" y1="' + (-yHigh) + '" y2="' + (-yLow) + '"/>'; }).join('');
+    var anchors = Object.keys(a.a || {}).map(function (k, i) {
+      var p = a.a[k], x = p[0], y = -p[1];                  // the names under one another: two anchors often share a point
+      return '<line class="anchor" x1="' + (x - 24) + '" x2="' + (x + 24) + '" y1="' + y + '" y2="' + y + '"/><line class="anchor" x1="' + x + '" x2="' + x + '" y1="' + (y - 24) + '" y2="' + (y + 24) + '"/>' +
+        '<text class="anchor-text" x="' + (x + 34) + '" y="' + (y + 60 + i * 48) + '">' + esc(k) + '</text>';
+    }).join('');
+    var svg = '<svg viewBox="' + x0 + ' ' + (-yHigh) + ' ' + (x1 - x0) + ' ' + (yHigh - yLow) + '" role="img" aria-label="' + esc(g.n) + '">' + lines + sides +
+      '<path class="ink" transform="scale(1 -1)" d="' + a.d + '"/><path class="other" transform="scale(1 -1)" d="' + o.d + '"/>' + anchors + '</svg>';
+    var rows = [['Name', g.n], ['In a built font', g.p], ['Character', g.u ? g.u + (g.c ? '  ' + g.c : '') : 'none: never typed'], ['Group', g.g], ['Kind', g.k],
+                ['Width', label(state.style) + ' ' + a.w + ', ' + label(other()) + ' ' + o.w]];
+    document.getElementById('detail').innerHTML = svg +
+      '<div class="legend"><span><i style="background:var(--ink)"></i>' + label(state.style) + '</span><span><i style="border:2px solid var(--gold)"></i>' + label(other()) + '</span></div>' +
+      '<h3>' + esc(g.n) + '</h3><dl>' + rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
+      (g.t ? '<p class="note">' + esc(g.t) + '</p>' : '');
+  }
+
+  function setStyle(s) {
+    state.style = s;
+    root.setAttribute('data-style', s);
+    Array.prototype.forEach.call(document.querySelectorAll('.switch button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-style') === s)); });
+    drawRules(); drawGroups(); drawDetail();
+    try { localStorage.setItem('openekkamai-style', s); } catch (e) {}
+  }
+
+  document.querySelector('.switch').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b) setStyle(b.getAttribute('data-style'));
+  });
+  document.getElementById('groups').addEventListener('click', function (e) {
+    var b = e.target.closest('.cell');
+    if (!b) return;
+    var old = document.querySelector('.cell[aria-pressed="true"]');
+    if (old) old.setAttribute('aria-pressed', 'false');
+    b.setAttribute('aria-pressed', 'true');
+    state.glyph = b.getAttribute('data-glyph');
+    drawDetail();
+  });
+  var size = document.getElementById('size'), tester = document.getElementById('tester');
+  size.addEventListener('input', function () { tester.style.fontSize = size.value + 'px'; document.getElementById('size-out').textContent = size.value + ' px'; });
+
+  var saved = null;
+  try { saved = localStorage.getItem('openekkamai-style'); } catch (e) {}
+  var asked = /[?&]style=(loopless|looped)/.exec(location.search);
+  var pick = /[?&]glyph=([^&]+)/.exec(location.search);
+  if (pick && byName[decodeURIComponent(pick[1])]) state.glyph = decodeURIComponent(pick[1]);
+  setStyle(asked ? asked[1] : (saved === 'looped' ? 'looped' : 'loopless'));
+})();
+</script>
+</body>
+</html>

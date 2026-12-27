@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>ascender</key>
+    <integer>710</integer>
+    <key>capHeight</key>
+    <integer>710</integer>
+    <key>copyright</key>
+    <string>Copyright (c) 2019-2026 Worachet Deeyai (https://www.worachet.com), with Reserved Font Name "OpenEkkamai".</string>
+    <key>descender</key>
+    <integer>-190</integer>
+    <key>familyName</key>
+    <string>OpenEkkamai Looped</string>
+    <key>openTypeHheaAscender</key>
+    <integer>1120</integer>
+    <key>openTypeHheaDescender</key>
+    <integer>-467</integer>
+    <key>openTypeHheaLineGap</key>
+    <integer>0</integer>
+    <key>openTypeNameDesigner</key>
+    <string>Worachet Deeyai</string>
+    <key>openTypeNameDesignerURL</key>
+    <string>https://www.worachet.com</string>
+    <key>openTypeNameLicense</key>
+    <string>This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org</string>
+    <key>openTypeNameLicenseURL</key>
+    <string>https://openfontlicense.org</string>
+    <key>openTypeOS2TypoAscender</key>
+    <integer>1120</integer>
+    <key>openTypeOS2TypoDescender</key>
+    <integer>-467</integer>
+    <key>openTypeOS2TypoLineGap</key>
+    <integer>0</integer>
+    <key>openTypeOS2WeightClass</key>
+    <integer>400</integer>
+    <key>openTypeOS2WinAscent</key>
+    <integer>1115</integer>
+    <key>openTypeOS2WinDescent</key>
+    <integer>555</integer>
+    <key>styleName</key>
+    <string>Regular</string>
+    <key>trademark</key>
+    <string>Ekkamai Vibe is a trademark of Worachet Deeyai.</string>
+    <key>unitsPerEm</key>
+    <integer>1000</integer>
+    <key>versionMajor</key>
+    <integer>1</integer>
+    <key>versionMinor</key>
+    <integer>0</integer>
+    <key>xHeight</key>
+    <integer>521</integer>
+  </dict>
+</plist>

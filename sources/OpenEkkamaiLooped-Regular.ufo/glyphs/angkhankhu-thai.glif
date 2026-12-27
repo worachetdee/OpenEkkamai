@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="angkhankhu-thai" format="2">
+  <advance width="573"/>
+  <unicode hex="0E5A"/>
+  <anchor x="573" y="0" name="top"/>
+  <anchor x="573" y="0" name="bottom"/>
+  <outline>
+  </outline>
+</glyph>
