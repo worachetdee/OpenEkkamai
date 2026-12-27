@@ -3,6 +3,8 @@
 An open template for drawing a Thai + Latin typeface of your own, with two finished fonts to learn from and
 build on: one weight of Ekkamai Vibe, once with loopless Thai, once with looped.
 
+**[Try the demo](https://worachetdee.github.io/OpenEkkamai/)** · **[Download the two fonts](https://github.com/worachetdee/OpenEkkamai/releases/latest)** · **[ภาษาไทย](README.th.md)**
+
 ![OpenEkkamai in loopless and in looped Thai](docs/images/hero.png)
 
 Drawing Thai and Latin as one family asks for more than the letters. You need to know which glyphs to make, which
@@ -27,9 +29,9 @@ italic, is Ekkamai Vibe, released by Signary: https://ekkamai.design
 
 ## See it
 
-Open `index.html` in a browser. It needs no server and no network: a tester for both fonts, the shaping rules
-drawn with each rule switched off and on, and all 307 glyphs with their names, anchors and the other style drawn
-over them.
+The demo is live at https://worachetdee.github.io/OpenEkkamai/ and is the file `index.html` here, which also
+opens from a folder with no server and no network: a tester for both fonts, the shaping rules drawn with each
+rule switched off and on, and all 307 glyphs with their names, anchors and the other style drawn over them.
 
 ![Each shaping rule, off and on](docs/images/rules.png)
 
@@ -49,6 +51,7 @@ over them.
 | `structure/README.md` | The arrangement explained: the groups, the helper glyphs Thai needs, how marks are placed |
 | `features/thai.fea` | Thai shaping as readable feature code: five rules, each with its reason |
 | `docs/thai-shaping.md` | The five rules shown on real words |
+| `docs/first-letters.md` | A first walk: five drawings in the template, built into a font that sets one Thai word |
 | `docs/design-process.md` | The design process: what to decide before drawing, what was hard, what to check |
 | `tools/` | The scripts that made and checked all of the above |
 
@@ -56,7 +59,7 @@ over them.
 
 Press "Use this template" on GitHub, or clone the repository. Then:
 
-    pip install fonttools ufoLib2 ufo2ft uharfbuzz
+    pip install -r requirements.txt
     python3 tools/build.py template/OpenEkkamai-Template.ufo MyFont-Regular.ttf
 
 That builds a font from the empty template. It has no drawings yet, but it already shapes Thai: type `น้ำ` and
@@ -65,12 +68,15 @@ the tone mark goes onto the ring of sara am; type `ปั้น` and both marks 
 Open the template in a font editor that reads UFO, draw into the slots, set the widths and move the anchors, and
 build again. When you are unsure how a letter or a mark is made, open the same glyph in `sources/`.
 
+[Your first five letters](docs/first-letters.md) walks through it with one word.
+
 ## The tools
 
     python3 tools/arrange.py FONT.ttf [OUT_DIR]          # a font's glyphs sorted into the arrangement
     python3 tools/clean_source.py FONT.ttf OUT.ufo       # a clean source from a compiled font
     python3 tools/build.py SOURCE.ufo OUT.ttf            # a font from a source
     python3 tools/compare.py ORIGINAL.ttf REBUILT.ttf    # do the two set text the same?
+    python3 tools/show.py FONT.ttf "กาน้ำ" OUT.svg        # a word as the font sets it, as a picture
     python3 tools/demo_data.py                           # the demo's data, after a font changed
 
 `compare.py` is the proof that tidying a source changed nothing. It compares every drawing point for point and
@@ -90,14 +96,17 @@ not hinted.
 ## Give back
 
 A gap in the arrangement, a shaping case the five rules miss, a clearer way to explain a step: open an issue or
-a pull request. If you made a font from this, tell us in an issue.
+a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) says what is wanted and how to check a change. If you made a
+font from this, tell us in an issue.
 
 ## Licence
 
-- The fonts, their sources, the template and the feature code: SIL Open Font License 1.1, in `OFL.txt`.
-  "OpenEkkamai" is a Reserved Font Name: a font you make from these needs a name of its own.
-- The scripts in `tools/`: MIT License, in `LICENSE-MIT.txt`.
-- The texts and tables (`docs/`, `structure/`, the README files): Creative Commons Attribution 4.0,
+- **The two fonts and their sources** (`fonts/`, `sources/`): SIL Open Font License 1.1, in `OFL.txt`.
+  "OpenEkkamai" is a Reserved Font Name: a font you make from these needs a name of its own, and stays under
+  the same licence.
+- **The empty template, the feature code and the tools** (`template/`, `features/`, `tools/`): MIT License, in
+  each folder's `LICENSE.txt`. A font you draw in the template is yours to name, license and sell.
+- **The texts and tables** (`docs/`, `structure/`, the README files): Creative Commons Attribution 4.0,
   https://creativecommons.org/licenses/by/4.0/
 
 Ekkamai Vibe is a trademark of Worachet Deeyai.

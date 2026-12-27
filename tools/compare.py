@@ -1,6 +1,8 @@
-"""Check that a font built from a clean source sets text exactly as the font it was read from.
+"""Check that a font built from a clean source sets text exactly as the font it was read from,
+or that two builds of one font set text the same.
 
     python3 tools/compare.py ORIGINAL.ttf REBUILT.ttf [GLYPHS.csv]
+    python3 tools/compare.py BUILD-BEFORE.ttf BUILD-AFTER.ttf
 
 Compared, glyph for glyph by the arrangement in structure/glyphs.csv:
   - every drawing point for point, every composite part for part, every width;
@@ -56,6 +58,10 @@ def main():
     rows = list(csv.DictReader(open(sys.argv[3] if len(sys.argv) > 3 else os.path.join(ROOT, 'structure', 'glyphs.csv'), encoding='utf-8')))
     prod = {r['source_name']: r['production_name'] for r in rows}
     A, B = TTFont(a_path), TTFont(b_path)
+    if all(r['production_name'] in A['glyf'] for r in rows):
+        # the first font is a build too (it already has the built names): compare name for name
+        prod = {r['production_name']: r['production_name'] for r in rows}
+        rows = [dict(r, source_name=r['production_name']) for r in rows]
     bad = []
     # ---- drawings and widths
     ga, gb = A['glyf'], B['glyf']
