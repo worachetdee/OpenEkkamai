@@ -32,6 +32,8 @@
 OpenEkkamai มีน้ำหนักเดียว ส่วนครอบครัวเต็มที่มีทุกน้ำหนักตั้งแต่ Thin ถึง Bold สามความกว้าง ทั้งตัวตรงและตัวเอียง
 คือ Ekkamai Vibe โดย Signary: https://ekkamai.design
 
+[![Ekkamai Vibe ครอบครัวเต็ม 42 สไตล์ พร้อมฟอนต์ variable ซื้อเวอร์ชันเต็มได้ที่ Gumroad](docs/images/full-family.png)](https://stratophic.gumroad.com/l/ekkamai)
+
 ## ดูตัวอย่าง
 
 เดโมเปิดดูได้ที่ https://worachetdee.github.io/OpenEkkamai/ ซึ่งก็คือไฟล์ `index.html` ในโปรเจกต์นี้

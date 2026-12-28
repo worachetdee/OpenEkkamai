@@ -32,6 +32,8 @@ Both can be switched off: they are the `calt` feature (contextual alternates).
 OpenEkkamai is one weight. The whole family, with every weight from Thin to Bold in three widths, upright and
 italic, is Ekkamai Vibe, released by Signary: https://ekkamai.design
 
+[![Ekkamai Vibe, the whole family: 42 styles and a variable font. Buy the full version at Gumroad](docs/images/full-family.png)](https://stratophic.gumroad.com/l/ekkamai)
+
 ## See it
 
 The demo is live at https://worachetdee.github.io/OpenEkkamai/ and is the file `index.html` here, which also
