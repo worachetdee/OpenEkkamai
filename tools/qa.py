@@ -14,6 +14,9 @@ pass because it was there before. Each check looks at what a correct font has to
   marks       Thai marks: no mark's ink touches another mark or a letter; lower vowels clear of descending
               strokes; the highest and lowest ink against the line measures; two lines do not collide
   shaping     the regression strings shape to the glyphs and positions in tests/shaping-expected.json
+  typing      the two typing corrections: sara e typed twice is set as sara ae; the phrases of
+              tests/na-kha-correct.txt lose the mai ek, and after every word of tests/na-kha-keep.txt it stays
+              as typed; with the calt feature off no correction is made and the other strings are unchanged
   metrics     every advance and kerning pair is as in tests/metrics-expected.json; the font's kerning and
               mark positions are its source's kerning and anchors
   licence     embedding allowed, copyright with the Reserved Font Name, the OFL and its address, version and
@@ -308,14 +311,15 @@ class Built:
     def is_empty(self, g):
         return not self.flat(g).contours
 
-    def shape(self, text):
-        """[(glyph, cluster, advance, x of its origin, y of its origin, x offset, y offset)] as HarfBuzz sets it."""
+    def shape(self, text, features=None):
+        """[(glyph, cluster, advance, x of its origin, y of its origin, x offset, y offset)] as HarfBuzz sets it.
+        features switches features on or off, as {'calt': False}."""
         if self._hb is None:
             self._hb = hb.Font(hb.Face(hb.Blob.from_file_path(self.path)))
         buf = hb.Buffer()
         buf.add_str(text)
         buf.guess_segment_properties()
-        hb.shape(self._hb, buf)
+        hb.shape(self._hb, buf, features or {})
         out, x = [], 0
         for i, p in zip(buf.glyph_infos, buf.glyph_positions):
             out.append((self._hb.glyph_to_string(i.codepoint), i.cluster, p.x_advance, x + p.x_offset, p.y_offset, p.x_offset, p.y_offset))
@@ -796,6 +800,49 @@ def check_shaping(ctx):
         yield f.label, INFO, '%d strings compared with the snapshot (glyph@x offset,y offset+advance)' % len(ctx.strings())
 
 
+def check_typing(ctx):
+    """Rules 7 and 8 of features/thai.fea on their own evidence: what must change, and what must not. And the
+    switch: both are the feature calt, and with calt off the text is set as typed and the six rules still work."""
+    def lines(name):
+        return [l.strip() for l in read(os.path.join(ctx.tests, name)).splitlines() if l.strip() and not l.startswith('#')]
+    keep, correct = lines('na-kha-keep.txt'), lines('na-kha-correct.txt')
+    typed, meant, mai_ek = '\u0e19\u0e30\u0e04\u0e48\u0e30', '\u0e19\u0e30\u0e04\u0e30', '\u0e48'
+    twice = ['\u0e40\u0e40\u0e21\u0e48', '\u0e40\u0e40\u0e01\u0e49\u0e27', '\u0e40\u0e40\u0e25\u0e49\u0e27', '\u0e44\u0e21\u0e48\u0e40\u0e40\u0e1e\u0e07']
+    as_typed = ['\u0e04\u0e48\u0e30', '\u0e19\u0e48\u0e30\u0e04\u0e48\u0e30', '\u0e19\u0e30 \u0e04\u0e48\u0e30', '\u0e19\u0e30\u200c\u0e04\u0e48\u0e30',
+                '\u0e19\u0e30\u0e04\u0e48\u0e32', '\u0e19\u0e30\u0e04\u0e48\u0e30'.replace('\u0e04\u0e48', '\u0e04\u200c\u0e48')]
+    for f in ctx.fonts:
+        glyphs = lambda t: [g for g, *_ in f.shape(t)]
+        for t in twice:
+            if glyphs(t) != glyphs(t.replace('\u0e40\u0e40', '\u0e41')):
+                yield f.label, FAIL, '%s: sara e typed twice is not set as sara ae' % t
+        for t in correct:
+            if typed not in t:
+                yield 'tests/na-kha-correct.txt', FAIL, '%s does not hold the particle and the polite word with a mai ek' % t
+            elif glyphs(t) != glyphs(t.replace(typed, meant)):
+                yield f.label, FAIL, '%s keeps its mai ek, and here it follows the particle' % t
+        for w in keep:
+            if glyphs(w + typed[2:]) == glyphs(w + meant[2:]):
+                yield f.label, FAIL, '%s: the mai ek after it is taken off, and this is a word, not the particle' % w
+        for t in as_typed:
+            if glyphs(t) == glyphs(t.replace(mai_ek, '')):
+                yield f.label, FAIL, '%s loses its mai ek, and it must stay as typed' % ' '.join('U+%04X' % ord(c) for c in t)
+        # the switch: with calt off nothing is corrected, and a string that holds neither mistake is set the same
+        off = {'calt': False}
+        glyphs_off = lambda t: [g for g, *_ in f.shape(t, off)]
+        for t in twice:
+            if glyphs_off(t) == glyphs(t):
+                yield f.label, FAIL, '%s: with calt off, sara e typed twice is still set as sara ae' % t
+        for t in correct:
+            if typed in t and glyphs_off(t) == glyphs(t):
+                yield f.label, FAIL, '%s: with calt off, the mai ek is still taken off' % t
+        plain = [t for t in ctx.strings() if '\u0e40\u0e40' not in t and typed not in t]
+        for t in plain:
+            if f.shape(t, off) != f.shape(t):
+                yield f.label, FAIL, '%s is set differently with calt off, and it holds neither mistake: a shaping rule leans on calt' % t
+        yield f.label, INFO, '%d phrases corrected, %d words kept as typed, %d doubled sara e, %d strings left alone' % (len(correct), len(keep), len(twice), len(as_typed))
+        yield f.label, INFO, 'with calt off: %d phrases and %d doubled sara e set as typed, %d other strings set the same' % (len(correct), len(twice), len(plain))
+
+
 def read_kerning(tt):
     """{'first second': value} from the font's pair lookups. A pair in several lookups keeps every value."""
     out = {}
@@ -1203,6 +1250,7 @@ CHECKS = [
     ('outlines', 'Outlines: doubled points, empty segments, crossings', check_outlines),
     ('marks', 'Thai marks: touching ink, descending strokes, line measures', check_marks),
     ('shaping', 'Shaping of the regression strings against the snapshot', check_shaping),
+    ('typing', 'The two typing corrections: what changes and what stays', check_typing),
     ('metrics', 'Advances and kerning against the snapshot and the sources', check_metrics),
     ('licence', 'Licence, names and version', check_licence),
     ('features', 'One feature code in every source', check_features),

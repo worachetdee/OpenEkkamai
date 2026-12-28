@@ -8,7 +8,8 @@ So the outlines are written out here, and each example is shaped by HarfBuzz twi
 
 Shaping has two steps, and the examples keep them apart. Substitution: the six rules of features/thai.fea
 (the ccmp feature) swap one form of a glyph for another. Positioning: the mark and mkmk features, written by
-the build from the anchors, say where each mark then sits.
+the build from the anchors, say where each mark then sits. The two typing corrections of the same feature code
+(the calt feature) follow as examples of their own.
 
 Nothing here counts on a number of glyphs or on which of them are drawn: both come from structure/glyphs.csv
 and from the fonts as they are when this runs. Run it again after any change to a font.
@@ -26,9 +27,13 @@ from fontTools.ttLib import TTFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STYLES = [('loopless', 'OpenEkkamai Regular', 'OpenEkkamai-Regular.ttf'), ('looped', 'OpenEkkamai Looped Regular', 'OpenEkkamaiLooped-Regular.ttf')]
 # (id, title, what it does, the word, the feature that is switched off for the left-hand picture, the kind of step,
-#  the words under the left-hand picture)
+#  the words under the left-hand picture, and for a correction the places in the set word that are drawn in gold)
 # 'swap' is substitution: one of the six ccmp rules of features/thai.fea puts another form of a glyph in.
 # 'place' is positioning: no glyph changes, an anchor says where a mark sits (mark and mkmk, written by the build).
+# 'type' is a typing correction: a rule of the calt feature shows what was meant, and the text stays as typed. The word has fewer
+# glyphs afterwards, so the page cannot find the changed place by itself: it is given here.
+# The page is set in the fonts themselves, so a title that names the mistyped word holds a zero-width non-joiner
+# (\u200c) in it: without one the font would correct its own title.
 RULES = [
     ('am', 'Sara am is taken apart', 'ำ is one key, but a ring and an า. The ring gets its own form, set to sit beside the า, and a tone mark typed before the ำ goes onto it.', 'น้ำ', 'ccmp', 'swap', 'Rule off'),
     ('less', 'ญ and ฐ give up their lower part', 'A lower vowel stands where the letter\'s lower part was.', 'ญู', 'ccmp', 'swap', 'Rule off'),
@@ -37,6 +42,8 @@ RULES = [
     ('narrow', 'Marks step aside for a tall stroke', 'After ป ฝ ฟ every upper mark takes a form set further left.', 'ปั้น', 'ccmp', 'swap', 'Rule off'),
     ('back', 'A wide mark steps back', 'ใ ไ โ are written before the next letter and are taller than it. A wide mark that would run into one takes a form set back from it.', 'ได้ใจ', 'ccmp', 'swap', 'Rule off'),
     ('stack', 'Then the marks are placed', 'Positioning, not a swap: no glyph changes. A tone mark sits low over a bare consonant. Over an upper vowel, the vowel\'s tone anchor lifts it.', 'กี่', 'mkmk', 'place', 'Tone anchor off'),
+    ('ee', 'เ typed twice is shown as แ', 'A typing correction. แ is one key, and it is often typed as two เ. The font shows the แ; the text stays as typed.', 'เเม่', 'calt', 'type', 'As typed', [0]),
+    ('nakha', 'นะ\u200cค่ะ is shown as นะคะ', 'A typing correction. After the particle นะ the polite word is คะ, without a tone mark. The font takes the mark off; the text stays as typed. A word that only ends in นะ keeps its ค่ะ: ชนะค่ะ.', 'นะค่ะ', 'calt', 'type', 'As typed', [2]),
 ]
 # The groups of structure/glyphs.csv whose characters build a Thai syllable, for measuring how far text can reach
 BASES, BELOW, ABOVE, TONES = 'thai-consonants', 'thai-marks-below', 'thai-marks-above', 'thai-tone-marks'
@@ -70,7 +77,7 @@ def main():
     groups = [[g, text, count.get(g, 0)] for g, text in arrange.GROUPS]
     data = dict(groups=groups,
                 glyphs=[dict(n=r['name'], p=r['production_name'], u=r['unicode'], c=r['character'], g=r['group'], k=r['kind'], t=r['note']) for r in rows],
-                styles={}, rules=[dict(id=i, title=t, text=x, word=w, off=f, kind=k, label=b, runs={}) for i, t, x, w, f, k, b in RULES])
+                styles={}, rules=[dict(id=r[0], title=r[1], text=r[2], word=r[3], off=r[4], kind=r[5], label=r[6], runs={}, **(dict(gold=r[7]) if len(r) > 7 else {})) for r in RULES])
     reach = {}
     for key, label, file in STYLES:
         path = os.path.join(ROOT, 'fonts', file)

@@ -15,8 +15,10 @@ Compared, glyph for glyph by the arrangement in structure/glyphs.csv:
   - where every mark stands on every glyph it can follow, read from the mark tables of both fonts, and which
     glyphs are marks;
   - shaping: every Thai consonant with every order of lower vowel, upper vowel, tone mark and following vowel,
-    and every pair of two characters of the font, shaped by HarfBuzz in both fonts; glyphs, advances and mark
-    positions must be the same. Each string is shaped once: the count printed is the count of different strings.
+    every pair of two characters of the font, and the words of tests/thai-regression.txt, shaped by HarfBuzz in
+    both fonts; glyphs, advances and mark positions must be the same. Each string is shaped once: the count
+    printed is the count of different strings. A rule that needs more than two characters in a row (na kha) is
+    seen only through its words in tests/thai-regression.txt.
 Exit status 0 only when nothing differs.
 """
 import argparse
@@ -65,6 +67,15 @@ def thai_sequences(bases):
 def thai_strings(bases):
     """The sequences, each string once, in the order they first come up."""
     return list(dict.fromkeys(thai_sequences(bases)))
+
+
+def regression_words(path=None):
+    """The words of tests/thai-regression.txt, one per line; none when the file is not there."""
+    path = path or os.path.join(ROOT, 'tests', 'thai-regression.txt')
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding='utf-8') as fh:
+        return list(dict.fromkeys(line.strip() for line in fh if line.strip()))
 
 
 def read_cleaned_out(path):
@@ -234,22 +245,24 @@ def compare(a_path, b_path, arrangement=None, cleaned_out=None, out=sys.stdout):
     thai = thai_strings(thai_bases)
     seen = set(thai)
     pairs = [t for t in (chr(x) + chr(y) for x in chars for y in chars) if t not in seen]
+    seen.update(pairs)
+    words = [t for t in regression_words() if t not in seen]
     diff, first = 0, []
-    for text in thai + pairs:
+    for text in thai + pairs + words:
         x, y = sa(text), sb(text)
         if x != y:
             diff += 1
             if len(first) < 8:
                 first.append((text, x, y))
     if diff:
-        bad.append('%d of %d shaped strings differ' % (diff, len(thai) + len(pairs)))
+        bad.append('%d of %d shaped strings differ' % (diff, len(thai) + len(pairs) + len(words)))
     p = lambda *a: print(*a, file=out)
     p('glyphs compared      %d' % len(rows))
     p('characters           %d the same in both; %d cleaned out (listed in %s): %s'
       % (same, len(gone), os.path.basename(cleaned_out), ' '.join('U+%04X' % c for c in gone)))
     p('mark positions       %d compared' % n_marks)
-    p('strings shaped       %d Thai sequences, %d pairs (each string once; %d pairs are among the Thai sequences)'
-      % (len(thai), len(pairs), len(chars) ** 2 - len(pairs)))
+    p('strings shaped       %d Thai sequences, %d pairs, %d regression words (each string once; %d pairs are among the Thai sequences)'
+      % (len(thai), len(pairs), len(words), len(chars) ** 2 - len(pairs)))
     for t, x, y in first:
         p('  differs: %r\n     original %s\n     rebuilt  %s' % (t, x, y))
     p('differences          %d' % len(bad))

@@ -21,7 +21,7 @@ If you use one of them and a step is wrong or missing, an issue or a pull reques
 | `kerning.plist` | The kerning pairs | The editor |
 | `fontinfo.plist` | Names, copyright, licence, the line measures, the embedding setting | You, once, by hand or in the editor's font info |
 | `lib.plist` | The order of the glyphs, their names in the built font, and which glyph is a letter and which a mark | Nobody, unless you add or remove a glyph |
-| `features.fea` | The six shaping rules. A copy of `features/thai.fea` | Nobody. Change `features/thai.fea` and copy it |
+| `features.fea` | The six shaping rules and the two typing corrections. A copy of `features/thai.fea` | Nobody. Change `features/thai.fea` and copy it |
 
 Two of those files are easy for an editor to spoil without telling you:
 
@@ -31,7 +31,7 @@ Two of those files are easy for an editor to spoil without telling you:
   can work most of it out from the code points. But it is no longer the same font: the glyphs stand in another
   order and many carry other names (`space` becomes `uni0020`, `c` becomes `uni0063`), so `tools/compare.py`
   reports thousands of differences against the font you had.
-- **`features.fea`.** It holds only the six substitution rules. The positioning of marks (`mark`, `mkmk`) and
+- **`features.fea`.** It holds only substitution rules: the six for shaping and the two typing corrections. The positioning of marks (`mark`, `mkmk`) and
   the kerning (`kern`) are not in it: the build writes them from the anchors and from `kerning.plist`. An editor
   that writes its own `kern` code into `features.fea` switches that off: the build then takes the code in the
   file and drops the pairs in `kerning.plist`, with one line of warning.

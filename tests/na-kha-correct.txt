@@ -1,0 +1,64 @@
+# Phrases with the particle na and the polite word typed with a mai ek. Rule 8 of features/thai.fea must
+# show each of them without the mai ek, exactly as the same phrase typed without it.
+# tools/qa.py (check "typing") fails if one of them keeps its mai ek.
+# They stand for what comes before the particle in real text: vowels, tone marks, the usual last letters,
+# and the common words that end like a word in tests/na-kha-keep.txt (truat, phut, krot).
+นะค่ะ
+ขอบคุณนะค่ะ
+อร่อยนะค่ะ
+ไปนะค่ะ
+มานะค่ะ
+ดีนะค่ะ
+ดูนะค่ะ
+เลยนะค่ะ
+ด้วยนะค่ะ
+หน่อยนะค่ะ
+แล้วนะค่ะ
+ได้นะค่ะ
+มากนะค่ะ
+ก่อนนะค่ะ
+เหมือนกันนะค่ะ
+จริงๆนะค่ะ
+อยู่นะค่ะ
+ลองนะค่ะ
+เข้าใจนะค่ะ
+สนใจนะค่ะ
+เสร็จนะค่ะ
+ตรวจนะค่ะ
+สำรวจนะค่ะ
+จอดรถนะค่ะ
+50 บาทนะค่ะ
+อากาศนะค่ะ
+ประเทศนะค่ะ
+สรุปนะค่ะ
+ถ่ายรูปนะค่ะ
+โอเคนะค่ะ
+ขอโทษนะค่ะ
+พิเศษนะค่ะ
+กาแฟนะค่ะ
+คุณภาพนะค่ะ
+อาหารนะค่ะ
+บริการนะค่ะ
+อะไรนะค่ะ
+เชิญนะค่ะ
+สำคัญนะค่ะ
+ซื้อนะค่ะ
+รอนะค่ะ
+วันพุธนะค่ะ
+โกรธนะค่ะ
+โอกาสนะค่ะ
+เครดิตนะค่ะ
+ทะเลนะค่ะ
+ราคานะค่ะ
+ธรรมดานะค่ะ
+ลูกค้านะค่ะ
+เยอะนะค่ะ
+ทำนะค่ะ
+น้ำนะค่ะ
+เค้กนะค่ะ
+หลายรสนะค่ะ
+หลายคนนะค่ะ
+ดี นะค่ะ
+OK นะค่ะ
+บ้านอยู่แจ้งวัฒนะนะค่ะ
+ชนะนะค่ะ

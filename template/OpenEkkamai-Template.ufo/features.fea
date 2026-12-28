@@ -1,6 +1,6 @@
 # Thai shaping for a font arranged as structure/glyphs.csv.
 #
-# Everything here is one feature, ccmp ("glyph composition and decomposition"), which every shaping engine applies
+# The shaping is one feature, ccmp ("glyph composition and decomposition"), which every shaping engine applies
 # to Thai without being asked. It does six things, all by swapping one form of a glyph for another:
 #
 #   1. takes sara am apart into its ring and aa, and puts a tone mark typed before it onto the ring;
@@ -9,6 +9,13 @@
 #   4. cuts the tail of lo chula short when an upper mark follows;
 #   5. sets an upper mark further left after a letter with a tall stroke;
 #   6. sets a wide upper mark back from a tall leading vowel that follows.
+#
+# A second feature, calt ("contextual alternates"), corrects two things that are often typed wrongly. Only what
+# is shown changes: the text stays as typed. It is on unless it is switched off, and a program or a web page
+# can switch it off without touching the six rules above.
+#
+#   7. sara e typed twice is shown as sara ae;
+#   8. na kha written with a mai ek on the kho khwai (no nu, sara a, kho khwai, mai ek, sara a) is shown without it.
 #
 # Where the marks then sit is not decided here: the mark and mkmk features do that from the anchors in the glyphs
 # (top, bottom and tone), and the build writes those two features by itself.
@@ -73,6 +80,117 @@ lookup further_left {
 lookup step_back {
     sub @reaching by @reaching_back;
 } step_back;
+
+lookup without_mai_ek {
+    sub khoKhwai-thai maiEk-thai by khoKhwai-thai;
+} without_mai_ek;
+
+# ---- the two typing corrections: the feature calt, which can be switched off
+
+# 7. Sara e typed twice is sara ae. It comes first, so that the rule below meets the sara ae.
+lookup e_twice {
+    sub saraE-thai saraE-thai by saraAe-thai;
+} e_twice;
+
+# 8. Na kha. After the particle na, the polite word is kha without a tone mark: the mai ek is taken off.
+#    The particle starts after a finished word, and a font cannot know words. What it can read is the
+#    letters before: in 19,000 uses of the particle in real text, it follows a vowel, a tone mark or one of
+#    the usual last letters. The words that end in the same two letters are almost all Pali and Sanskrit:
+#    there a letter stands before the na on which Thai words do not end, or the end of a known word.
+#    After those the text stays as typed, since there the mai ek is right. The first rule that fits decides.
+#    It stands before the six shaping rules, so that it reads the letters as they were typed. An engine that
+#    runs ccmp first hands over a sara am already apart and a mai han akat already set further left: where a
+#    line below names one of them, it names both forms.
+#    The words are in tests/na-kha-keep.txt, and how the list was found is in docs/thai-shaping.md.
+lookup na_kha {
+    # Common words first: after these the particle follows, whatever the lines below say.
+    sub toTao-thai roRua-thai woWaen-thai choChan-thai noNu-thai' saraA-thai' khoKhwai-thai' lookup without_mai_ek maiEk-thai' saraA-thai;
+    sub [saraAm-thai saraAa-thai] roRua-thai woWaen-thai choChan-thai noNu-thai' saraA-thai' khoKhwai-thai' lookup without_mai_ek maiEk-thai' saraA-thai;
+    sub saraU-thai thoThong-thai noNu-thai' saraA-thai' khoKhwai-thai' lookup without_mai_ek maiEk-thai' saraA-thai;
+    sub koKai-thai roRua-thai thoThong-thai noNu-thai' saraA-thai' khoKhwai-thai' lookup without_mai_ek maiEk-thai' saraA-thai;
+    # One letter before na: a leading vowel, or a letter on which Thai words do not end.
+    ignore sub [khoRakhang-thai choChang-thai thoNangmontho-thai thoPhuthao-thai thoThong-thai hoHip-thai saraE-thai saraAe-thai saraO-thai] noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    # Two letters and more: the ends of the words in tests/na-kha-keep.txt.
+    ignore sub ngoNgu-thai koKai-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub saraAe-thai khoKhai-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub khoKhwai-thai khoKhwai-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub [yoYing-thai loLing-thai woWaen-thai soSala-thai] choChan-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub khoKhwai-thai noNen-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub [yoYak-thai roRua-thai] toTao-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub [thoThong-thai noNu-thai moMa-thai roRua-thai woWaen-thai] thoThahan-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub [moMa-thai loLing-thai woWaen-thai] poPla-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub moMa-thai phoSamphao-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub [thoThahan-thai soSala-thai] moMa-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub [noNu-thai soSala-thai soSua-thai] yoYak-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub [choChang-thai thoThahan-thai thoThong-thai phoSamphao-thai soSua-thai] woWaen-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub roRua-thai soSala-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub [ngoNgu-thai noNu-thai phoPhan-thai woWaen-thai soSua-thai saraE-thai] soSua-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub choChan-thai saraA-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub [khoRakhang-thai thoThan-thai thoThung-thai poPla-thai] saraAa-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub soSala-thai saraU-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub soSua-thai saraUu-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub saraAa-thai ngoNgu-thai saraAa-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub saraAa-thai choChan-thai moMa-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub ngoNgu-thai toTao-thai saraA-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub saraO-thai yoYak-thai phoPhan-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub yoYak-thai yoYak-thai saraAa-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub roRua-thai roRua-thai thoThung-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub saraA-thai roRua-thai saraA-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub loLing-thai loLing-thai saraAa-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub soSua-thai soSua-thai saraAa-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub saraO-thai oAng-thai thoThahan-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub khoKhwai-thai maiHanakat-thai khoKhwai-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub woWaen-thai maiHanakat-thai choChan-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub poPla-thai [maiHanakat-thai maiHanakat-thai.narrow] toPatak-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub [roRua-thai woWaen-thai] maiHanakat-thai toTao-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub roRua-thai maiHanakat-thai thoThung-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub moMa-thai maiHanakat-thai thoThahan-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub [choChang-thai thoThahan-thai] maiHanakat-thai poPla-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub loLing-thai maiHanakat-thai phoSamphao-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub thoThahan-thai maiHanakat-thai soSala-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub [thoThahan-thai woWaen-thai] maiHanakat-thai soSua-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub [poPla-thai yoYak-thai] saraAa-thai choChan-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub khoRakhang-thai saraAa-thai toTao-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub choChing-thai saraAa-thai thoThahan-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub choChang-thai saraAa-thai noNu-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub hoHip-thai saraAa-thai yoYak-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub [noNu-thai woWaen-thai oAng-thai] saraAa-thai soSua-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub loLing-thai saraI-thai khoKhai-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub soSua-thai saraI-thai phoPhan-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub soSua-thai saraIi-thai thoThahan-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub choChang-thai saraIi-thai woWaen-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub [moMa-thai roRua-thai] saraU-thai choChan-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub soSua-thai saraU-thai moMa-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub soSua-thai saraUu-thai choChan-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub thoThong-thai saraUu-thai poPla-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub saraAa-thai moMa-thai saraAa-thai yoYak-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub saraE-thai yoYak-thai saraAa-thai woWaen-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub saraAa-thai roRua-thai saraU-thai poPla-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub [poPla-thai saraAa-thai] soSua-thai maiHanakat-thai noNu-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub saraE-thai soSua-thai saraAa-thai woWaen-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub toTao-thai saraAa-thai khoKhwai-thai saraAa-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub oAng-thai saraAa-thai choChang-thai saraAa-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub oAng-thai saraAa-thai yoYak-thai saraAa-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub [thoThan-thai toTao-thai phoSamphao-thai moMa-thai] saraI-thai moMa-thai saraAa-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub khoKhwai-thai saraI-thai loLing-thai saraAa-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub moMa-thai saraU-thai moMa-thai saraAa-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub [khoKhai-thai saraAa-thai] saraO-thai loLing-thai koKai-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub woWaen-thai saraAa-thai moMa-thai moMa-thai saraAa-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub khoKhwai-thai saraI-thai moMa-thai hoHip-thai saraAa-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub toTao-thai saraI-thai yoYak-thai moMa-thai saraAa-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub woWaen-thai saraI-thai saraO-thai loLing-thai koKai-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub choChang-thai saraAm-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    ignore sub choChang-thai [nikhahit-thai nikhahit-thai.am] saraAa-thai noNu-thai' saraA-thai' khoKhwai-thai' maiEk-thai' saraA-thai;
+    # Everything else is the particle.
+    sub noNu-thai' saraA-thai' khoKhwai-thai' lookup without_mai_ek maiEk-thai' saraA-thai;
+} na_kha;
+
+feature calt {
+    lookup e_twice;
+    lookup na_kha;
+} calt;
+
+# ---- the six shaping rules: the feature ccmp, which is always applied
 
 feature ccmp {
 

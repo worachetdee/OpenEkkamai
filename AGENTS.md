@@ -19,7 +19,7 @@ A template for a Thai + Latin typeface, and two open fonts made with it.
 | `sources/*.ufo` | The sources of the two fonts. The drawings follow Ekkamai Vibe |
 | `fonts/` | The two fonts as built from the sources, TTF and WOFF2. Never edited by hand |
 | `structure/glyphs.csv` | The arrangement: every glyph, its group, its name in the source and in the built font |
-| `features/thai.fea` | The one feature code: six substitution rules. Every UFO carries a copy |
+| `features/thai.fea` | The one feature code: six shaping rules and two typing corrections. Every UFO carries a copy |
 | `tools/` | `build.py`, `show.py`, `compare.py`, `qa.py`, `clean_source.py`, `arrange.py`, `demo_data.py` |
 | `tests/` | The Thai regression strings, two snapshots, the tests of the tools, the list of known faults |
 | `docs/` | The design process, the first letters, Thai shaping, building and checking, the font editors |
@@ -117,6 +117,17 @@ Each line is a fault that was found in these fonts or tools, and what it taught.
 - **The names are part of the rules.** A glyph is `koKai-thai` in the source and `uni0E01` in the built font,
   and the feature code calls glyphs by their source names. A rename has to reach `structure/glyphs.csv`, the
   three lists in each UFO's `lib.plist`, the feature code and all three UFOs.
+- **A rule that reads words needs a dictionary, and a test that can see it.** นะค่ะ is a typing fault after
+  the particle นะ and right after ชนะ, ยานพาหนะ and แจ้งวัฒนะ. The first list of words to leave alone was
+  written from memory and held 12; the word lists held 308, and 210 of them would have lost their ่. So the
+  endings in the rule were found from word lists and from real text, and `tools/qa.py` (check `typing`)
+  holds the words and the phrases. Add a word to `tests/na-kha-keep.txt` before you add its ending to the
+  rule. And no made-up sequence holds those five characters: `tools/compare.py` did not notice the rule
+  removed until it shaped the words of `tests/thai-regression.txt` too.
+- **A rule that changes what was typed goes in `calt`, never in `ccmp`.** `ccmp` has no switch, and such a
+  rule has known misses. The two typing corrections are the feature `calt`; the six shaping rules stay in
+  `ccmp` and must not lean on it. `tools/qa.py` (check `typing`) switches `calt` off and expects every
+  correction gone and every other test word unchanged.
 - **A font cut down to some characters must keep U+0E4D.** Shapers take ำ apart into ํ and า before the font's
   own rules run. A subset that holds ำ and not ํ shows a box.
 
