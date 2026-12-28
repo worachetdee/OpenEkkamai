@@ -124,6 +124,10 @@ Each line is a fault that was found in these fonts or tools, and what it taught.
   holds the words and the phrases. Add a word to `tests/na-kha-keep.txt` before you add its ending to the
   rule. And no made-up sequence holds those five characters: `tools/compare.py` did not notice the rule
   removed until it shaped the words of `tests/thai-regression.txt` too.
+- **A rule that changes what was typed goes in `calt`, never in `ccmp`.** `ccmp` has no switch, and such a
+  rule has known misses. The two typing corrections are the feature `calt`; the six shaping rules stay in
+  `ccmp` and must not lean on it. `tools/qa.py` (check `typing`) switches `calt` off and expects every
+  correction gone and every other test word unchanged.
 - **A font cut down to some characters must keep U+0E4D.** Shapers take ำ apart into ํ and า before the font's
   own rules run. A subset that holds ำ and not ํ shows a box.
 

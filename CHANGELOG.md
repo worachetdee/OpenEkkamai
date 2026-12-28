@@ -21,16 +21,24 @@ what was typed. [Thai shaping](docs/thai-shaping.md) shows both, with their limi
   Known limits: มานะ on its own (also as a name) loses its ่, since มานะค่ะ cannot be told from มา and a
   mistyped นะคะ; so do names that end in a vowel and นะ, as Japanese names do (ฮานะ, ยูนะ); and the particle
   after a word that ends like a protected one stays as typed (หายนะค่ะ).
-- **To show the text as typed**, put a zero-width non-joiner (U+200C) between the two เ, or between นะ and ค่ะ.
-- **Where it was tried.** HarfBuzz and macOS (CoreText) set every test word the same. Windows programs were
-  not tried. Both rules are in `ccmp`, the feature every program applies to Thai without being asked.
+- **They can be switched off.** Both rules are the feature `calt` (contextual alternates), which is on unless
+  it is switched off; the six shaping rules stay in `ccmp` and do not lean on it. On a web page,
+  `font-feature-settings: "calt" 0` shows the text as typed; in a layout program it is the setting for
+  contextual alternates. For one place only, put a zero-width non-joiner (U+200C) between the two เ, or
+  between นะ and ค่ะ. [Thai shaping](docs/thai-shaping.md#the-calt-feature-how-to-switch-them-off) explains
+  the feature.
+- **Where it was tried.** HarfBuzz and macOS (CoreText) set every test word the same, with `calt` on and
+  with it off, and so does a browser page (WebKit and Chromium). Windows programs were not tried. Microsoft's own
+  description of Thai shaping names `ccmp` and not `calt`, and Word has contextual alternates as a setting
+  of its own: a program that does not apply `calt` shows the text as typed, and the shaping is not affected.
 - **In your own font.** A font built from the template gets both. To leave them out, take the lookups
-  `e_twice`, `na_kha` and `without_mai_ek` out of `features/thai.fea`.
+  `e_twice`, `na_kha` and `without_mai_ek` and the feature `calt` out of `features/thai.fea`.
 - **The checks.** `tools/qa.py` has a new check, `typing`: the 210 words of `tests/na-kha-keep.txt` must keep
   their ่, the 59 phrases of `tests/na-kha-correct.txt` must lose it, and a doubled เ must be set as แ.
   `tests/thai-regression.txt` has 19 more words. `tools/compare.py` now shapes the regression words as well:
   its made-up sequences and pairs hold no five-character word, so it could not see the นะค่ะ rule removed. A
-  new test removes each rule of `ccmp` in turn and expects a difference.
+  new test removes each rule of `ccmp` and of `calt` in turn and expects a difference. The check `typing`
+  also switches `calt` off: every correction must then be gone, and every other test word set the same.
 - **The demo** has two more cards, for the two corrections.
 - **Version** 1.002 in the name records.
 

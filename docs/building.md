@@ -45,7 +45,7 @@ What each is for:
 
 `tools/build.py` builds a source as it is: no overlap removal, no change of contour direction, no hinting.
 The glyphs get the names a built font carries (`uni0E01`). The `mark` and `mkmk` features are written from the
-anchors; `ccmp` is the feature code in the source, which is `features/thai.fea`.
+anchors; `ccmp` and `calt` are the feature code in the source, which is `features/thai.fea`.
 
 ## Are the fonts in `fonts/` what the sources build?
 

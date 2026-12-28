@@ -3,7 +3,7 @@
     python3 tools/build.py SOURCE.ufo OUT.ttf
 
 The drawings go in as they are (no overlap removal, no change of direction): what you draw is what is built.
-The mark and mkmk features are written from the anchors; ccmp comes from the source's feature code.
+The mark and mkmk features are written from the anchors; ccmp and calt come from the source's feature code.
 """
 import sys
 

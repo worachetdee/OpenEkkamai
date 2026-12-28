@@ -26,6 +26,7 @@ Both fonts are open: use them, change them, and make a font of your own from the
 
 Version 1.000 was Ekkamai Vibe 2.101 point for point. Version 1.001 corrects what an audit found in it.
 Version 1.002 adds two typing corrections: เ typed twice is shown as แ, and นะค่ะ is shown as นะคะ.
+Both can be switched off: they are the `calt` feature (contextual alternates).
 [CHANGELOG.md](CHANGELOG.md) lists every change.
 
 OpenEkkamai is one weight. The whole family, with every weight from Thin to Bold in three widths, upright and

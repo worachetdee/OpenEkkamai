@@ -124,24 +124,30 @@ class Compare(WithBuild):
 
     def test_a_removed_shaping_rule_is_a_difference(self):
         def drop(f):
-            f['GSUB'].table.FeatureList.FeatureRecord[0].Feature.LookupListIndex.pop()
+            for r in f['GSUB'].table.FeatureList.FeatureRecord:
+                if r.FeatureTag == 'ccmp':
+                    r.Feature.LookupListIndex.pop()
         bad = self.differences(self.built, self.changed(drop))
         self.assertTrue(any('shaped strings differ' in b for b in bad), bad)
 
-    def test_every_rule_of_ccmp_removed_is_a_difference(self):
-        """Each rule in turn, the two typing corrections too: na kha needs five characters in a row, which no
-        made-up sequence and no pair holds. Only its words in tests/thai-regression.txt show it."""
-        ccmp = [r for r in TTFont(self.built)['GSUB'].table.FeatureList.FeatureRecord if r.FeatureTag == 'ccmp']
-        self.assertEqual(len({tuple(r.Feature.LookupListIndex) for r in ccmp}), 1)
-        count = len(ccmp[0].Feature.LookupListIndex)
-        self.assertGreater(count, 0)
-        for at in range(count):
-            def drop(f, at=at):
-                for r in f['GSUB'].table.FeatureList.FeatureRecord:
-                    if r.FeatureTag == 'ccmp':
-                        del r.Feature.LookupListIndex[at]
-            bad = self.differences(self.built, self.changed(drop))
-            self.assertTrue(any('shaped strings differ' in b for b in bad), 'rule %d of ccmp removed, and nothing differs' % (at + 1))
+    def test_every_rule_of_ccmp_and_calt_removed_is_a_difference(self):
+        """Each rule in turn: the six shaping rules (ccmp) and the two typing corrections (calt). Na kha needs
+        five characters in a row, which no made-up sequence and no pair holds. Only its words in
+        tests/thai-regression.txt show it."""
+        records = TTFont(self.built)['GSUB'].table.FeatureList.FeatureRecord
+        self.assertEqual(sorted({r.FeatureTag for r in records}), ['calt', 'ccmp'])
+        for tag in ('ccmp', 'calt'):
+            mine = [r for r in records if r.FeatureTag == tag]
+            self.assertEqual(len({tuple(r.Feature.LookupListIndex) for r in mine}), 1)
+            count = len(mine[0].Feature.LookupListIndex)
+            self.assertGreater(count, 0)
+            for at in range(count):
+                def drop(f, at=at, tag=tag):
+                    for r in f['GSUB'].table.FeatureList.FeatureRecord:
+                        if r.FeatureTag == tag:
+                            del r.Feature.LookupListIndex[at]
+                bad = self.differences(self.built, self.changed(drop))
+                self.assertTrue(any('shaped strings differ' in b for b in bad), 'rule %d of %s removed, and nothing differs' % (at + 1, tag))
 
 
 class CleanSource(WithBuild):

@@ -9,7 +9,7 @@ So the outlines are written out here, and each example is shaped by HarfBuzz twi
 Shaping has two steps, and the examples keep them apart. Substitution: the six rules of features/thai.fea
 (the ccmp feature) swap one form of a glyph for another. Positioning: the mark and mkmk features, written by
 the build from the anchors, say where each mark then sits. The two typing corrections of the same feature code
-follow as examples of their own.
+(the calt feature) follow as examples of their own.
 
 Nothing here counts on a number of glyphs or on which of them are drawn: both come from structure/glyphs.csv
 and from the fonts as they are when this runs. Run it again after any change to a font.
@@ -30,7 +30,7 @@ STYLES = [('loopless', 'OpenEkkamai Regular', 'OpenEkkamai-Regular.ttf'), ('loop
 #  the words under the left-hand picture, and for a correction the places in the set word that are drawn in gold)
 # 'swap' is substitution: one of the six ccmp rules of features/thai.fea puts another form of a glyph in.
 # 'place' is positioning: no glyph changes, an anchor says where a mark sits (mark and mkmk, written by the build).
-# 'type' is a typing correction: a ccmp rule shows what was meant, and the text stays as typed. The word has fewer
+# 'type' is a typing correction: a rule of the calt feature shows what was meant, and the text stays as typed. The word has fewer
 # glyphs afterwards, so the page cannot find the changed place by itself: it is given here.
 # The page is set in the fonts themselves, so a title that names the mistyped word holds a zero-width non-joiner
 # (\u200c) in it: without one the font would correct its own title.
@@ -42,8 +42,8 @@ RULES = [
     ('narrow', 'Marks step aside for a tall stroke', 'After ป ฝ ฟ every upper mark takes a form set further left.', 'ปั้น', 'ccmp', 'swap', 'Rule off'),
     ('back', 'A wide mark steps back', 'ใ ไ โ are written before the next letter and are taller than it. A wide mark that would run into one takes a form set back from it.', 'ได้ใจ', 'ccmp', 'swap', 'Rule off'),
     ('stack', 'Then the marks are placed', 'Positioning, not a swap: no glyph changes. A tone mark sits low over a bare consonant. Over an upper vowel, the vowel\'s tone anchor lifts it.', 'กี่', 'mkmk', 'place', 'Tone anchor off'),
-    ('ee', 'เ typed twice is shown as แ', 'A typing correction. แ is one key, and it is often typed as two เ. The font shows the แ; the text stays as typed.', 'เเม่', 'ccmp', 'type', 'As typed', [0]),
-    ('nakha', 'นะ\u200cค่ะ is shown as นะคะ', 'A typing correction. After the particle นะ the polite word is คะ, without a tone mark. The font takes the mark off; the text stays as typed. A word that only ends in นะ keeps its ค่ะ: ชนะค่ะ.', 'นะค่ะ', 'ccmp', 'type', 'As typed', [2]),
+    ('ee', 'เ typed twice is shown as แ', 'A typing correction. แ is one key, and it is often typed as two เ. The font shows the แ; the text stays as typed.', 'เเม่', 'calt', 'type', 'As typed', [0]),
+    ('nakha', 'นะ\u200cค่ะ is shown as นะคะ', 'A typing correction. After the particle นะ the polite word is คะ, without a tone mark. The font takes the mark off; the text stays as typed. A word that only ends in นะ keeps its ค่ะ: ชนะค่ะ.', 'นะค่ะ', 'calt', 'type', 'As typed', [2]),
 ]
 # The groups of structure/glyphs.csv whose characters build a Thai syllable, for measuring how far text can reach
 BASES, BELOW, ABOVE, TONES = 'thai-consonants', 'thai-marks-below', 'thai-marks-above', 'thai-tone-marks'
