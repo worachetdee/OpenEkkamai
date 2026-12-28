@@ -141,6 +141,21 @@ The rule is this table as a list of 115 endings in `features/thai.fea`, and the 
 Four common words that end like one of them are named first, so that the particle after them is still
 corrected: ตรวจ, สำรวจ and ตำรวจ (they end like วจนะ), พุธ and โกรธ (they end on ธ).
 
+**The four checks, in order.** The rule only starts at the five characters น ะ ค ่ ะ in a row. With anything
+between them (a space, a ่ on the น, a zero-width non-joiner), or with า in place of the last ะ, nothing
+happens. Then it reads the letters before the น, and the first check that fits decides:
+
+| | The letters before นะ | The ่ | Examples |
+|---|---|---|---|
+| 1 | The end of a common word that checks 2 and 3 would take for a word on นะ: ตรวจ, ำรวจ (สำรวจ, ตำรวจ), ุธ (พุธ), กรธ (โกรธ) | Taken off | ตรวจนะค่ะ, วันพุธนะค่ะ |
+| 2 | One of nine single letters: ฆ ช ฑ ฒ ธ ห เ แ โ | Stays | ชนะค่ะ, พาหนะค่ะ, แนะค่ะ |
+| 3 | One of 106 longer endings: 44 of two characters, 41 of three, 17 of four, 4 of five | Stays | สถานะค่ะ, ทัศนะค่ะ, สมรรถนะค่ะ, ความมานะค่ะ |
+| 4 | Anything else | Taken off | ขอบคุณนะค่ะ, เข้าใจนะค่ะ |
+
+Checks 2 and 3 are the 115 endings. A longer ending is only there because a shorter one would have caught
+the particle too often: ถา is enough for สถานะ, and ความมานะ needs all of วามมา, since มา alone is a common
+word before the particle.
+
 **How the list was found.** Every word that ends in นะ was taken from four word lists (the Royal Institute
 list, the Thai word list and the Volubilis list as PyThaiNLP holds them, and the LibreOffice Thai
 dictionary): 308 words, without the entries that are a word and the particle. For each, the shortest ending
